@@ -1,0 +1,820 @@
+{
+ "generated_by": "lib/anatomy/heart.py (make anatomy-heart)",
+ "credit": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+ "licence": "CC BY 4.0",
+ "source": "BodyParts3D 3.0, polygon reduction 95% (DBCLS archive)",
+ "built": "2026-12-20",
+ "frame": "centimetres; the heart's centre at the origin; x to the body's left, y up, z forward",
+ "triangles": 690920,
+ "parts": [
+  {
+   "name": "middle cardiac vein",
+   "fma": "FMA4713",
+   "group": "coronary",
+   "triangles": 4326
+  },
+  {
+   "name": "anterior interventricular branch of left coronary artery, nsn",
+   "fma": "FMA3862nsn",
+   "group": "coronary",
+   "triangles": 9220
+  },
+  {
+   "name": "set of interventricular septal branches of left coronary artery",
+   "fma": "FMA71670",
+   "group": "coronary",
+   "triangles": 1214
+  },
+  {
+   "name": "circumflex branch of left coronary artery",
+   "fma": "FMA3895",
+   "group": "coronary",
+   "triangles": 3542
+  },
+  {
+   "name": "stem of left coronary artery",
+   "fma": "FMA4685",
+   "group": "coronary",
+   "triangles": 252
+  },
+  {
+   "name": "set of posterior veins of left ventricle",
+   "fma": "FMA76751",
+   "group": "coronary",
+   "triangles": 4318
+  },
+  {
+   "name": "mitral valve",
+   "fma": "FMA7235",
+   "group": "valve",
+   "triangles": 19102
+  },
+  {
+   "name": "posterior papillary muscle of right ventricle",
+   "fma": "FMA7261",
+   "group": "muscle",
+   "triangles": 2730
+  },
+  {
+   "name": "tricuspid valve",
+   "fma": "FMA7234",
+   "group": "valve",
+   "triangles": 47268
+  },
+  {
+   "name": "septal papillary muscle of right ventricle",
+   "fma": "FMA7262",
+   "group": "muscle",
+   "triangles": 1898
+  },
+  {
+   "name": "anterior papillary muscle of right ventricle",
+   "fma": "FMA7260",
+   "group": "muscle",
+   "triangles": 3860
+  },
+  {
+   "name": "papillary muscle of left ventricle, nsn",
+   "fma": "FMA9352nsn",
+   "group": "muscle",
+   "triangles": 4084
+  },
+  {
+   "name": "posterior papillary muscle of left ventricle",
+   "fma": "FMA7266",
+   "group": "muscle",
+   "triangles": 3902
+  },
+  {
+   "name": "pulmonary valve",
+   "fma": "FMA7246",
+   "group": "valve",
+   "triangles": 18202
+  },
+  {
+   "name": "trunk of right coronary artery",
+   "fma": "FMA3802",
+   "group": "coronary",
+   "triangles": 5154
+  },
+  {
+   "name": "right posterolateral branch of right coronary artery",
+   "fma": "FMA76994",
+   "group": "coronary",
+   "triangles": 2246
+  },
+  {
+   "name": "posterior interventricular branch of right coronary artery, nsn",
+   "fma": "FMA3840nsn",
+   "group": "coronary",
+   "triangles": 3086
+  },
+  {
+   "name": "set of interventricular septal branches of right coronary artery",
+   "fma": "FMA71669",
+   "group": "coronary",
+   "triangles": 754
+  },
+  {
+   "name": "marginal branch of right coronary artery",
+   "fma": "FMA3818",
+   "group": "coronary",
+   "triangles": 4908
+  },
+  {
+   "name": "great cardiac vein",
+   "fma": "FMA4707",
+   "group": "coronary",
+   "triangles": 7476
+  },
+  {
+   "name": "coronary sinus",
+   "fma": "FMA4706",
+   "group": "coronary",
+   "triangles": 1922
+  },
+  {
+   "name": "wall of heart",
+   "fma": "FMA7274",
+   "group": "wall",
+   "triangles": 331592
+  },
+  {
+   "name": "set of anterior cardiac veins",
+   "fma": "FMA71567",
+   "group": "coronary",
+   "triangles": 5712
+  },
+  {
+   "name": "ascending aorta",
+   "fma": "FMA3736",
+   "group": "vessel",
+   "triangles": 2156
+  },
+  {
+   "name": "arch of aorta",
+   "fma": "FMA3768",
+   "group": "vessel",
+   "triangles": 3282
+  },
+  {
+   "name": "superior vena cava",
+   "fma": "FMA4720",
+   "group": "vessel",
+   "triangles": 1532
+  },
+  {
+   "name": "inferior vena cava",
+   "fma": "FMA10951",
+   "group": "vessel",
+   "triangles": 7686
+  },
+  {
+   "name": "pulmonary artery",
+   "fma": "FMA66326",
+   "group": "vessel",
+   "triangles": 116948
+  },
+  {
+   "name": "pulmonary vein",
+   "fma": "FMA66643",
+   "group": "vessel",
+   "triangles": 72548
+  }
+ ],
+ "centroids": {
+  "middle cardiac vein": [
+   2.405,
+   -4.255,
+   1.15
+  ],
+  "anterior interventricular branch of left coronary artery, nsn": [
+   4.268,
+   -1.041,
+   2.934
+  ],
+  "set of interventricular septal branches of left coronary artery": [
+   3.261,
+   -0.037,
+   2.833
+  ],
+  "circumflex branch of left coronary artery": [
+   4.722,
+   -1.137,
+   -1.707
+  ],
+  "stem of left coronary artery": [
+   1.2,
+   3.537,
+   -0.497
+  ],
+  "set of posterior veins of left ventricle": [
+   4.131,
+   -3.422,
+   -1.158
+  ],
+  "mitral valve": [
+   2.168,
+   -0.957,
+   -2.184
+  ],
+  "posterior papillary muscle of right ventricle": [
+   0.408,
+   -3.663,
+   1.921
+  ],
+  "tricuspid valve": [
+   -1.375,
+   -0.771,
+   0.473
+  ],
+  "septal papillary muscle of right ventricle": [
+   0.574,
+   0.42,
+   1.086
+  ],
+  "anterior papillary muscle of right ventricle": [
+   1.184,
+   -2.599,
+   3.645
+  ],
+  "papillary muscle of left ventricle, nsn": [
+   2.956,
+   -1.401,
+   2.082
+  ],
+  "posterior papillary muscle of left ventricle": [
+   4.671,
+   -1.998,
+   0.119
+  ],
+  "pulmonary valve": [
+   0.971,
+   3.204,
+   1.871
+  ],
+  "trunk of right coronary artery": [
+   -1.811,
+   -0.094,
+   1.283
+  ],
+  "right posterolateral branch of right coronary artery": [
+   3.697,
+   -3.907,
+   -1.232
+  ],
+  "posterior interventricular branch of right coronary artery, nsn": [
+   2.098,
+   -4.302,
+   1.247
+  ],
+  "set of interventricular septal branches of right coronary artery": [
+   0.284,
+   -3.121,
+   0.037
+  ],
+  "marginal branch of right coronary artery": [
+   0.066,
+   -1.071,
+   3.944
+  ],
+  "great cardiac vein": [
+   3.955,
+   -0.424,
+   2.259
+  ],
+  "coronary sinus": [
+   -0.274,
+   -1.482,
+   -2.567
+  ],
+  "set of anterior cardiac veins": [
+   -1.027,
+   -1.736,
+   3.24
+  ],
+  "ascending aorta": [
+   -1.011,
+   4.577,
+   0.106
+  ],
+  "arch of aorta": [
+   -0.273,
+   8.543,
+   -2.788
+  ],
+  "superior vena cava": [
+   -3.17,
+   7.06,
+   -0.975
+  ],
+  "inferior vena cava": [
+   -2.906,
+   -18.114,
+   -0.511
+  ],
+  "pulmonary artery": [
+   -1.066,
+   2.396,
+   -4.156
+  ],
+  "pulmonary vein": [
+   -1.274,
+   1.73,
+   -4.141
+  ],
+  "the right atrium": [
+   -1.914,
+   1.578,
+   0.039
+  ],
+  "the right ventricle": [
+   0.722,
+   -1.948,
+   2.218
+  ],
+  "the left atrium": [
+   1.135,
+   -0.151,
+   -2.771
+  ],
+  "the left ventricle": [
+   3.814,
+   -1.699,
+   1.1
+  ],
+  "the arch's far end": [
+   0.537,
+   7.524,
+   -6.943
+  ]
+ },
+ "chordae": [
+  [
+   -0.205,
+   -2.955,
+   1.047,
+   -0.175,
+   -2.913,
+   1.055
+  ],
+  [
+   -0.21,
+   -2.968,
+   1.016,
+   -0.606,
+   -3.131,
+   1.842
+  ],
+  [
+   -0.175,
+   -2.941,
+   1.049,
+   -1.181,
+   -2.971,
+   1.554
+  ],
+  [
+   -0.173,
+   -2.949,
+   1.019,
+   -1.456,
+   -2.326,
+   1.116
+  ],
+  [
+   -0.235,
+   -2.978,
+   1.045,
+   -1.084,
+   -1.894,
+   -0.168
+  ],
+  [
+   -0.143,
+   -2.94,
+   1.021,
+   -1.803,
+   -1.537,
+   0.553
+  ],
+  [
+   -0.205,
+   -2.955,
+   1.047,
+   -0.285,
+   -0.454,
+   0.336
+  ],
+  [
+   -0.21,
+   -2.968,
+   1.016,
+   -1.273,
+   -0.579,
+   0.071
+  ],
+  [
+   -0.175,
+   -2.941,
+   1.049,
+   -1.506,
+   -0.767,
+   -0.417
+  ],
+  [
+   -0.353,
+   -0.34,
+   0.56,
+   -0.371,
+   -0.313,
+   0.571
+  ],
+  [
+   -0.367,
+   -0.313,
+   0.62,
+   0.274,
+   -0.14,
+   0.729
+  ],
+  [
+   -0.344,
+   -0.339,
+   0.53,
+   -1.175,
+   -0.563,
+   0.164
+  ],
+  [
+   -0.356,
+   -0.309,
+   0.531,
+   -0.395,
+   0.708,
+   0.959
+  ],
+  [
+   -0.33,
+   -0.37,
+   0.56,
+   -1.603,
+   -0.213,
+   0.287
+  ],
+  [
+   -0.35,
+   -0.344,
+   0.65,
+   0.193,
+   0.918,
+   0.996
+  ],
+  [
+   -0.353,
+   -0.34,
+   0.56,
+   0.228,
+   1.055,
+   1.011
+  ],
+  [
+   -0.367,
+   -0.313,
+   0.62,
+   -1.388,
+   1.006,
+   0.68
+  ],
+  [
+   -0.344,
+   -0.339,
+   0.53,
+   -1.919,
+   -0.92,
+   -0.093
+  ],
+  [
+   0.126,
+   -1.617,
+   2.77,
+   -0.483,
+   -3.218,
+   1.993
+  ],
+  [
+   0.126,
+   -1.647,
+   2.76,
+   -0.948,
+   -3.127,
+   1.669
+  ],
+  [
+   0.099,
+   -1.618,
+   2.793,
+   -1.261,
+   -2.55,
+   1.175
+  ],
+  [
+   0.085,
+   -1.648,
+   2.791,
+   0.232,
+   -0.207,
+   0.753
+  ],
+  [
+   0.156,
+   -1.617,
+   2.758,
+   0.658,
+   0.039,
+   0.948
+  ],
+  [
+   0.126,
+   -1.677,
+   2.757,
+   -0.077,
+   -0.115,
+   0.709
+  ],
+  [
+   0.126,
+   -1.617,
+   2.77,
+   -0.13,
+   0.329,
+   1.022
+  ],
+  [
+   0.126,
+   -1.647,
+   2.76,
+   -2.017,
+   -2.247,
+   1.171
+  ],
+  [
+   0.099,
+   -1.618,
+   2.793,
+   -0.899,
+   0.148,
+   0.729
+  ],
+  [
+   1.727,
+   -1.325,
+   -0.048,
+   2.507,
+   -2.129,
+   -1.235
+  ],
+  [
+   1.697,
+   -1.355,
+   -0.058,
+   2.243,
+   -1.639,
+   -1.719
+  ],
+  [
+   1.727,
+   -1.385,
+   -0.057,
+   2.12,
+   -2.121,
+   -1.663
+  ],
+  [
+   1.697,
+   -1.325,
+   -0.05,
+   1.804,
+   -2.127,
+   -1.823
+  ],
+  [
+   1.787,
+   -1.355,
+   -0.038,
+   2.722,
+   -0.963,
+   -1.792
+  ],
+  [
+   1.726,
+   -1.295,
+   -0.036,
+   2.85,
+   -1.065,
+   -1.889
+  ],
+  [
+   1.727,
+   -1.325,
+   -0.048,
+   2.276,
+   -0.926,
+   -2.195
+  ],
+  [
+   1.697,
+   -1.355,
+   -0.058,
+   1.315,
+   -1.122,
+   -2.338
+  ],
+  [
+   1.727,
+   -1.385,
+   -0.057,
+   3.438,
+   -0.79,
+   -1.671
+  ],
+  [
+   3.005,
+   -0.881,
+   -1.838,
+   3.031,
+   -0.911,
+   -1.869
+  ],
+  [
+   2.993,
+   -0.852,
+   -1.808,
+   3.129,
+   -0.459,
+   -1.989
+  ],
+  [
+   3.027,
+   -0.819,
+   -1.895,
+   2.995,
+   -1.46,
+   -1.549
+  ],
+  [
+   3.0,
+   -0.791,
+   -1.835,
+   2.295,
+   -0.904,
+   -2.151
+  ],
+  [
+   3.019,
+   -0.941,
+   -1.84,
+   2.977,
+   -0.079,
+   -2.293
+  ],
+  [
+   3.001,
+   -0.943,
+   -1.781,
+   2.456,
+   -0.201,
+   -2.45
+  ],
+  [
+   3.005,
+   -0.881,
+   -1.838,
+   2.91,
+   -1.853,
+   -1.202
+  ],
+  [
+   2.993,
+   -0.852,
+   -1.808,
+   2.139,
+   -0.244,
+   -2.503
+  ],
+  [
+   3.027,
+   -0.819,
+   -1.895,
+   2.834,
+   0.251,
+   -2.549
+  ]
+ ],
+ "tour": [
+  {
+   "name": "superior vena cava",
+   "at": [
+    -3.17,
+    7.06,
+    -0.975
+   ]
+  },
+  {
+   "name": "the right atrium",
+   "at": [
+    -1.914,
+    1.578,
+    0.039
+   ]
+  },
+  {
+   "name": "tricuspid valve",
+   "at": [
+    -1.375,
+    -0.771,
+    0.473
+   ]
+  },
+  {
+   "name": "the right ventricle",
+   "at": [
+    0.722,
+    -1.948,
+    2.218
+   ]
+  },
+  {
+   "name": "pulmonary valve",
+   "at": [
+    0.971,
+    3.204,
+    1.871
+   ]
+  },
+  {
+   "name": "pulmonary artery",
+   "at": [
+    -1.066,
+    2.396,
+    -4.156
+   ]
+  },
+  {
+   "name": "pulmonary vein",
+   "at": [
+    -1.274,
+    1.73,
+    -4.141
+   ]
+  },
+  {
+   "name": "the left atrium",
+   "at": [
+    1.135,
+    -0.151,
+    -2.771
+   ]
+  },
+  {
+   "name": "mitral valve",
+   "at": [
+    2.168,
+    -0.957,
+    -2.184
+   ]
+  },
+  {
+   "name": "the left ventricle",
+   "at": [
+    3.814,
+    -1.699,
+    1.1
+   ]
+  },
+  {
+   "name": "ascending aorta",
+   "at": [
+    -1.011,
+    4.577,
+    0.106
+   ]
+  },
+  {
+   "name": "arch of aorta",
+   "at": [
+    -0.273,
+    8.543,
+    -2.788
+   ]
+  },
+  {
+   "name": "the arch's far end",
+   "at": [
+    0.537,
+    7.524,
+    -6.943
+   ]
+  }
+ ]
+}

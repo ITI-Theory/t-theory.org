@@ -1,0 +1,246 @@
+{
+ "generated": "by sherlock/appaudit.py hall from TTLib.Machine.Hall and bld/layers; do not edit",
+ "doors": [
+  {
+   "text": "Russell: the band's thinkers fall into his History's three books in time order.",
+   "order": 0,
+   "name": "Russell",
+   "id": "russell",
+   "claim": "Hall.russell",
+   "book": "entrance",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Heraclitus: flow, fire, and the law of change. The response is history-laden: the kernel depends on elapsed time and nothing ripples ahead of now (P10's retarded kernel).",
+   "order": 0,
+   "name": "Heraclitus",
+   "id": "heraclitus",
+   "claim": "Hall.heraclitus",
+   "book": "ancient",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Parmenides: the attractor of permanence (not yet read by the model).",
+   "order": 1,
+   "name": "Parmenides",
+   "id": "parmenides",
+   "claim": "Hall.parmenides",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Socrates: ethical perturbation and civic response (not yet read by the model).",
+   "order": 2,
+   "name": "Socrates",
+   "id": "socrates",
+   "claim": "Hall.socrates",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Plato: forms, education, and the politics of order (not yet read by the model).",
+   "order": 3,
+   "name": "Plato",
+   "id": "plato",
+   "claim": "Hall.plato",
+   "book": "ancient",
+   "state": "open"
+  },
+  {
+   "text": "Aristotle: hylomorphism and organised nature. Body and neural organisation coupled as one state, E_body ⊗ E_neural (the core's body-neural tensor).",
+   "order": 4,
+   "name": "Aristotle",
+   "id": "aristotle",
+   "claim": "Hall.aristotle",
+   "book": "ancient",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Augustine: inwardness under authority (not yet read by the model).",
+   "order": 5,
+   "name": "Augustine",
+   "id": "augustine",
+   "claim": "Hall.augustine",
+   "book": "catholic",
+   "state": "open"
+  },
+  {
+   "text": "Aquinas: the great integration (not yet read by the model).",
+   "order": 6,
+   "name": "Aquinas",
+   "id": "aquinas",
+   "claim": "Hall.aquinas",
+   "book": "catholic",
+   "state": "open"
+  },
+  {
+   "text": "Ockham: liberty, nominalism, and the loosening of the field (not yet read by the model).",
+   "order": 7,
+   "name": "Ockham",
+   "id": "ockham",
+   "claim": "Hall.ockham",
+   "book": "catholic",
+   "state": "open"
+  },
+  {
+   "text": "Descartes: certainty by separation (not yet read by the model).",
+   "order": 8,
+   "name": "Descartes",
+   "id": "descartes",
+   "claim": "Hall.descartes",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Spinoza: one state, two descriptions. Equal states have equal body and mind descriptions (parallelism), and the body description does not fix the mind's (monism without reduction).",
+   "order": 9,
+   "name": "Spinoza",
+   "id": "spinoza",
+   "claim": "Hall.spinoza",
+   "book": "modern",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Locke: experience and moderate liberty (not yet read by the model).",
+   "order": 10,
+   "name": "Locke",
+   "id": "locke",
+   "claim": "Hall.locke",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Leibniz: monads and pre-established order (not yet read by the model).",
+   "order": 11,
+   "name": "Leibniz",
+   "id": "leibniz",
+   "claim": "Hall.leibniz",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Hume: bundle, habit, and the edge of dissolution (not yet read by the model).",
+   "order": 12,
+   "name": "Hume",
+   "id": "hume",
+   "claim": "Hall.hume",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Kant: an appearance is the observer's categories applied to the thing in itself; the same categories give the same appearance, and different things in themselves can look the same.",
+   "order": 13,
+   "name": "Kant",
+   "id": "kant",
+   "claim": "Hall.kant",
+   "book": "modern",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Hegel: history as structured response (not yet read by the model).",
+   "order": 14,
+   "name": "Hegel",
+   "id": "hegel",
+   "claim": "Hall.hegel",
+   "book": "modern",
+   "state": "open"
+  },
+  {
+   "text": "Gabriel: a field of sense zoomed to another scale keeps its rules and its rationality, and zooming twice is zooming once.",
+   "order": 15,
+   "name": "Gabriel",
+   "id": "gabriel",
+   "claim": "Hall.gabriel",
+   "book": "after",
+   "state": "kernel-verified"
+  },
+  {
+   "text": "Cantor (and Russell's rule): no level holds a complete model of itself, and the level above represents every part of it: maps nest forever, the territory never does.",
+   "order": 16,
+   "name": "Cantor",
+   "id": "cantor",
+   "claim": "Hall.cantor",
+   "book": "after",
+   "state": "kernel-verified"
+  }
+ ],
+ "layers": [
+  {
+   "layer": "example-practitioner",
+   "by": "an example (not a person; write your own layer beside it)",
+   "file": "layers/example-practitioner.usc",
+   "claims": [
+    {
+     "id": "past-in-the-room",
+     "text": "Old events shape the present response, never the future.",
+     "rests_on": "P10.retarded",
+     "state": "kernel-verified",
+     "line": 9
+    },
+    {
+     "id": "stuck-needs-energy",
+     "text": "A frozen state does not move by itself: escape first needs energy.",
+     "rests_on": "P7.freeze",
+     "state": "kernel-verified",
+     "line": 13
+    },
+    {
+     "id": "higher-walls-longer-stays",
+     "text": "The higher the barrier around a state, the longer one stays: exponentially longer.",
+     "rests_on": "P10.kramers",
+     "state": "kernel-verified",
+     "line": 16
+    },
+    {
+     "id": "swinging",
+     "text": "Hyperarousal and shutdown alternate in a cycle.",
+     "rests_on": "P7.limit-cycle",
+     "state": "open",
+     "line": 19
+    },
+    {
+     "id": "bilateral-recall",
+     "text": "Bilateral attention during recall lowers the barrier for a while.",
+     "rests_on": null,
+     "state": "open",
+     "line": 22
+    }
+   ]
+  },
+  {
+   "layer": "starter-method",
+   "by": "a starter (not a person; write your own name)",
+   "file": "layers/starter-method.usc",
+   "claims": [
+    {
+     "id": "the-state-holds",
+     "text": "The state the method works on holds because leaving it takes energy.",
+     "rests_on": "P7.freeze",
+     "state": "kernel-verified",
+     "line": 15
+    },
+    {
+     "id": "higher-barrier-longer-stay",
+     "text": "The higher the barrier around the state, the longer one stays in it.",
+     "rests_on": "P10.kramers",
+     "state": "kernel-verified",
+     "line": 19
+    },
+    {
+     "id": "the-method-lowers-the-barrier",
+     "text": "During the method the barrier around the state is lower for a while.",
+     "rests_on": null,
+     "state": "open",
+     "line": 23
+    },
+    {
+     "id": "halving-the-barrier-shortens-the-stay",
+     "text": "Halving the barrier shortens the expected stay.",
+     "rests_on": null,
+     "state": "kernel-verified",
+     "line": 27
+    }
+   ]
+  }
+ ]
+}

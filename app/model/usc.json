@@ -1,0 +1,46 @@
+{
+ "generated": "by `python sherlock/usc.py app` from the model's export; do not edit",
+ "claims": {
+  "total": 1676,
+  "refuted": 248,
+  "open": 562,
+  "kernel_verified": 854,
+  "inconsistent": 0,
+  "frontier": 0,
+  "derived": 12
+ },
+ "ledgers": {
+  "documents": 20,
+  "rows": 1191,
+  "agrees": 1096,
+  "understated": 2,
+  "unrecorded": 93
+ },
+ "axioms": {
+  "total": 38,
+  "reach_claims": 25,
+  "trivial": 3
+ },
+ "findings": {
+  "usc": {
+   "error": 0,
+   "warning": 42,
+   "note": 0
+  },
+  "sherlock": {
+   "error": 20,
+   "warning": 1,
+   "note": 0
+  },
+  "cite": {
+   "error": 0,
+   "warning": 0,
+   "note": 79
+  },
+  "equations": {
+   "error": 0,
+   "warning": 2,
+   "note": 0
+  }
+ }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The zoomable structure · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #010306; color: #c9d4f2; font: 12px/1.45 'Space Mono', Consolas, monospace; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .fl-head { position: fixed; left: 16px; top: 44px; max-width: 520px; pointer-events: none; }
+  .fl-head h1 { margin: 0 0 2px; font-size: 15px; letter-spacing: .16em; color: #5ee7ff; }
+  .fl-head h1 small { color: #8a93ad; font-size: 11px; letter-spacing: .08em; margin-left: 8px; }
+  .fl-head p { margin: 4px 0; color: #9aa5c3; font-size: 11px; }
+  .fl-legend { position: fixed; right: 16px; top: 44px; display: grid; gap: 3px; font-size: 10px; letter-spacing: .1em; pointer-events: none; }
+  .fl-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 6px currentColor; }
+  .fl-bar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 5px 10px;
+    background: rgba(3,6,12,.8); border: 1px solid rgba(94,231,255,.3); border-radius: 4px; }
+  .fl-bar button { white-space: nowrap; font: 700 11px 'Space Mono', monospace; color: #c9d4f2; background: #0c1220; border: 1px solid #2a3448; padding: 4px 10px; cursor: pointer; }
+  .fl-bar button.is-on { color: #04121a; background: #5ee7ff; border-color: #5ee7ff; }
+  .fl-bar label { display: flex; gap: 6px; align-items: center; color: #8a93ad; }
+  .fl-presets { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .fl-bar { flex-wrap: wrap; justify-content: center; max-width: 96vw; }
+  .fl-presets i { width: 1px; height: 18px; background: rgba(94,231,255,.3); margin: 0 4px; }
+  .fl-label { color: #ffb347; font-size: 10px; letter-spacing: .1em; }
+</style>
+  <script type="module" crossorigin src="./assets/filaments-DS44LdCt.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-CHw0m63W.js">
+  <link rel="modulepreload" crossorigin href="./assets/worlds-B_NCStMY.js">
+  <link rel="modulepreload" crossorigin href="./assets/stereo-depth-De9JKcLW.js">
+  <link rel="modulepreload" crossorigin href="./assets/bio-look-CJsXLNl_.js">
+  <link rel="modulepreload" crossorigin href="./assets/crafts-Bmnj4gR8.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<canvas id="fl-view"></canvas>
+<header class="fl-head"><h1 id="fl-name"></h1><p id="fl-caption"></p><p class="fl-label">INTERPRETIVE · SCHEMATIC · THE SAME GENERATOR AT BOTH ENDS OF THE ZOOM: <span id="fl-file"></span></p><p class="fl-label" id="fl-stats"></p></header>
+<aside class="fl-legend" id="fl-legend"></aside>
+<nav class="fl-bar">
+  <span id="fl-presets" class="fl-presets"></span>
+  <label title="Φ, THE FIELD: the light pulses along the tubes run faster and brighter, and the drift moves faster, as it rises">Φ <input id="fl-phi" type="range" min="0" max="1" step="0.05" value="0.5" /></label>
+  <button type="button" id="fl-drift" class="ui-own is-on" title="DRIFT: the slow flight forward through the structure, on or off (the mouse turns the head either way)">DRIFT</button>
+  <button type="button" id="fl-slice" class="ui-own" hidden title="THE SLICE: the foam cut through by a plane, its walls the ridges, its cells the valleys: a range of mountains from the same rule">SLICE</button>
+  <button type="button" id="fl-figure" class="ui-own" title="THE FIGURE FOR SCALE: the ship and a crew member beside it, shrunk with it (Fantastic Voyage), so the world has a size; ON by default">FIGURE · ON</button>
+<button type="button" id="fl-look" class="ui-own" title="The look of the worlds: NEON (fluorescence on the dark) or WARM (the film's backlit resin, an exhibition's photoreal warm); the app's setting">LOOK · NEON</button>
+  <button type="button" id="fl-stereo" class="ui-own" title="3D for a 3D projector or TV and its glasses: OFF, HALF (side by side, squeezed: the usual HDMI 3D input), FULL; the same setting as the engine room's">3D</button>
+</nav>
+</body>
+</html>

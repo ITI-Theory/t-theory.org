@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The worlds · the sky over Glarus · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8ffe0; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #sk-view { position: fixed; inset: 0; cursor: grab; }
+  #sk-view canvas { display: block; }
+  #sk-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #39ff9e; text-shadow: 0 0 8px rgba(57,255,158,.6); }
+  #sk-title small { display: block; letter-spacing: .04em; color: rgba(200,255,224,.6); margin-top: 3px; max-width: 470px; }
+  .worlds-nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+  .worlds-nav a { font: 700 11px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; padding: 6px 10px; text-decoration: none; }
+  .worlds-nav a.on { color: #021; background: #39ff9e; }
+  #sk-sites { position: fixed; left: 14px; top: 92px; display: flex; flex-direction: column; gap: 5px; }
+  #sk-sites button { font: 700 10px 'Space Mono', monospace; color: #6fbf95; background: #0d1f17; border: 0; padding: 5px 8px; cursor: pointer; text-align: left; }
+  #sk-sites button.on { color: #021; background: #39ff9e; }
+  #sk-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #sk-eyepiece { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 46%, transparent 0, transparent 40vmin, rgba(160,160,170,.35) calc(40vmin + 1px), #000 calc(40vmin + 4px)); }
+  #sk-eyepiece[hidden] { display: none; }
+  #sk-eyepiece span { position: absolute; left: 50%; top: calc(46% + 41vmin); transform: translateX(-50%); color: rgba(200,255,224,.7); letter-spacing: .14em; font-size: 10px; }
+  #sk-compass { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); color: rgba(200,255,224,.7); letter-spacing: .2em; }
+  #sk-note { position: fixed; left: 14px; bottom: 84px; max-width: 560px; color: rgba(200,255,224,.75); }
+  #sk-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #sk-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #021; background: #39ff9e; border: 0; padding: 7px 11px; cursor: pointer; }
+  #sk-bar button.off { background: #0d1f17; color: #6fbf95; }
+  #sk-bar label { color: #6fbf95; display: flex; align-items: center; gap: 6px; }
+  #sk-bar input[type=range] { width: 150px; }
+</style>
+  <script type="module" crossorigin src="./assets/sky-BGEmdoQq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<div id="sk-view"></div>
+<div id="sk-eyepiece" hidden aria-hidden="true"><span>A MADE-UP SKY · its stars and worlds are generated</span></div>
+<div id="sk-title">THE WORLDS · THE SKY OVER GLARUS<small id="sk-sub"></small></div>
+<nav class="worlds-nav" data-redundant="ISS-160 C: the strip names the place and lists its level's places; other levels by the televator"><a href="./terrain.html" title="The terrain: Glarus, its valley and mountains">GLARUS</a><a class="on" href="./sky.html" title="The sky over Glarus: this page">THE SKY</a><a href="./moon.html?world=t1">T-1 · MOON</a><a href="./system.html">T-0 · SYSTEM</a><a href="./deep.html">D · DEEP SKY</a></nav>
+<div id="sk-sites"></div>
+<div id="sk-hud"></div>
+<div id="sk-compass"></div>
+<div id="sk-note">Drag to look round, wheel to zoom. The mountains are the real horizon (the Copernicus DEM); the towns' glow is Walker's law from their populations and distances; the air's haze dims the stars and spreads the glow. The stars are made up, with the real sky's numbers by brightness and a Milky Way.</div>
+<div id="sk-bar">
+  <label title="LIGHTS: how bright the towns glow (Walker's law, scaled)">LIGHTS <input id="sk-lights" type="range" min="0" max="4" step="0.05" value="1" /><span id="sk-lights-v"></span></label>
+  <label title="AIR: the haze, which dims the stars and spreads the glow">AIR <input id="sk-air" type="range" min="0.02" max="0.6" step="0.01" value="0.08" /><span id="sk-air-v"></span></label>
+  <label>STAR TIME <input id="sk-time" type="range" min="0" max="24" step="0.05" value="20" /><span id="sk-time-v"></span></label>
+  <button type="button" id="sk-run" class="off" title="TURN ▸: let the sky turn with star time">TURN ▸</button>
+  <button type="button" id="sk-dark" class="off" title="LIGHTS OUT: switch off every town, the sky as it would be">LIGHTS OUT</button>
+<button type="button" id="sk-eye" class="off" title="The telescope: a 200 mm f/6 with a 48, 16 or 6 mm eyepiece (×25, ×75, ×200); press again for the next, then the naked eye">EYEPIECE</button>
+  <span style="flex:1"></span>
+  <a href="./terrain.html" style="color:#6fbf95" data-redundant="ISS-160 C: the strip names the place and lists its level's places; other levels by the televator">◂ back to Glarus</a>
+</div>
+</body>
+</html>

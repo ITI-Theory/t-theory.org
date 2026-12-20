@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The vessel · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #03050b; color: #e8eefc; font: 12px/1.45 'Space Mono', monospace; overflow: hidden; }
+  #sh-view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .sh-panel { position: fixed; left: 14px; top: 14px; width: 330px; max-height: calc(100% - 28px); box-sizing: border-box; overflow: auto; padding: 12px 14px; background: rgba(5,7,14,.82); border: 1px solid rgba(94,231,255,.4); }
+  .sh-panel h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: .08em; color: #5ee7ff; }
+  .sh-panel p { margin: 4px 0; color: rgba(232,238,252,.82); }
+  .sh-label { display: inline-block; padding: 1px 6px; margin-right: 4px; color: #070a16; background: #5ee7ff; font-weight: 700; }
+  .sh-panel label { display: block; margin-top: 8px; }
+  .sh-panel input[type=range] { width: 100%; }
+  .sh-panel button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
+  .sh-panel button.is-on { color: #070a16; background: #5ee7ff; }
+  #sh-poke { color: #070a16; background: #f6c75a; border-color: #f6c75a; font-size: 13px; padding: 8px 14px; }
+  #sh-enter { color: #070a16; background: #5ee7ff; font-size: 13px; padding: 8px 14px; }
+  /* the cockpit: inside always looks the same */
+  #sh-cockpit { position: fixed; inset: 0; display: none; background: #02040a; }
+  body.in-cockpit #sh-cockpit { display: block; }
+  body.in-cockpit .sh-panel, body.in-cockpit #sh-view { display: none; }
+  #sh-canopy { position: absolute; left: 8%; top: 4%; width: 84%; height: 66%; border: 0; border-radius: 46% 46% 10% 10% / 30% 30% 6% 6%; background: #000; }
+  #sh-struts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #sh-struts path, #sh-struts line { stroke: #5ee7ff; fill: none; stroke-width: 1.2; opacity: .55; }
+  #sh-struts .shock { stroke: #ffffff; stroke-width: 2; stroke-dasharray: 18 900; animation: sh-shock 2.6s linear infinite; opacity: .9; }
+  @keyframes sh-shock { from { stroke-dashoffset: 918; } to { stroke-dashoffset: 0; } }
+  #sh-console { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; display: flex; gap: 3%; align-items: stretch; justify-content: center; padding: 1.2% 3%; box-sizing: border-box;
+    background: linear-gradient(#05070e, #0a0f1c); border-top: 1px solid rgba(94,231,255,.5); }
+  .sh-instrument { position: relative; padding: 10px 14px; border: 1px solid rgba(94,231,255,.35); background: rgba(5,7,14,.7); min-width: 170px; overflow: hidden; }
+  #sh-contact { display: block; margin-top: 4px; font-size: 10px; color: rgba(232,238,252,.75); }
+  .sh-instrument h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: .14em; color: #5ee7ff; }
+  .sh-lever { display: flex; gap: 12px; align-items: stretch; height: calc(100% - 24px); }
+  #sh-level { writing-mode: vertical-lr; direction: rtl; width: 46px; height: 100%; accent-color: #f6c75a; }
+  #sh-level-name { font-size: 22px; font-weight: 700; color: #f6c75a; letter-spacing: .04em; }
+  #sh-level-scale { color: rgba(232,238,252,.7); }
+  #sh-level-clock { color: rgba(232,238,252,.7); font-size: 11px; margin-top: 4px; max-width: 280px; }
+  #sh-level-clock b { color: #ff9f43; letter-spacing: .06em; }
+  .sh-drums { display: flex; gap: 6px; }
+  .sh-drum { width: 110px; height: 64px; overflow: hidden; border: 1px solid rgba(246,199,90,.6); background: #000; color: #f6c75a; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 13px; font-weight: 700; }
+  .sh-drum small { color: rgba(246,199,90,.6); font-weight: 400; }
+  .sh-instrument button { margin: 6px 6px 0 0; padding: 5px 10px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; }
+  #sh-horn { width: 120px; height: 120px; border-radius: 50%; color: #070a16; background: radial-gradient(#ffe08a, #f6c75a 60%, #a5791c); border: 3px solid #f6c75a; font: 700 15px/1.2 'Space Mono', monospace; cursor: pointer; }
+  #sh-horn:active { transform: scale(.96); }
+/* the 3D cockpit (cockpit3d.js): one screen; the HUD on the glass, the rest in the cockpit */
+body.cockpit-3d #sh-canopy, body.cockpit-3d #sh-struts, body.cockpit-3d #sh-console, body.cockpit-3d .pagenav { display: none !important; }
+/* the RADAR in the 3D cockpit (ISS-146): the console's scope alone, low on the right, when the body map has contacts;
+   it goes with the HUD, and in 3D (one picture per eye) and outside */
+body.cockpit-3d #sh-radar-box { position: absolute; right: 14px; bottom: 64px; z-index: 6; min-width: 0; padding: 6px 8px; background: rgba(2,10,6,.8);
+  border: 1px solid rgba(86,240,162,.45); color: #bff5da; font: 10px/1.3 'Space Mono', monospace; }
+body.cockpit-3d #sh-radar-box h2 { margin: 0 0 4px; font-size: 10px; color: #56f0a2; letter-spacing: .12em; }
+body.cockpit-3d #sh-radar { width: 150px !important; height: 150px !important; display: block; }
+body.cockpit-3d #sh-radar-box button { margin: 4px 4px 0 0; padding: 3px 7px; font-size: 10px; }
+body.cockpit-3d #sh-radar-box small { display: block; max-width: 150px; }
+#sh-radar-box[hidden], .cp3-nohud #sh-radar-box, .cp3-stereo #sh-radar-box, .cp3-outside #sh-radar-box { display: none !important; }
+.cp3-canvas, .cp3-hud, .cp3-css { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.cp3-chamber { position: absolute; inset: 0; display: none; background: #000; transition: opacity .5s; }
+.cp3-on .cp3-chamber { display: block; }
+.cp3-chamber > canvas, .cp3-chamber > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 1; }
+.cp3-on .cp3-canvas, .cp3-on .cp3-hud, .cp3-on .cp3-css { display: block; }
+.cp3-css, .cp3-css > div { pointer-events: none; }
+.cp3-hud { pointer-events: none; font: 11px 'Space Mono', Consolas, monospace; }
+.cp3-hud [data-floor], .cp3-hud [data-gauge] { pointer-events: auto; cursor: pointer; }
+/* the gauges down the glass (Elite's chaff and point defence), thin and amber */
+.cp3-gauge { fill: none; stroke: #ff9a2e; stroke-width: 1.6; opacity: .85; filter: drop-shadow(0 0 3px rgba(255,140,40,.7)); }
+.cp3-tick line { stroke: #ff9a2e; stroke-width: 1.3; opacity: .7; }
+.cp3-tick:hover line { stroke: #ffe0b0; opacity: 1; }
+.cp3-tick.is-here line { stroke: #ffd166; opacity: 1; stroke-width: 2.2; }
+.cp3-cursor { fill: #ffd166; filter: drop-shadow(0 0 4px #ffb347); }
+.cp3-cursor.is-next { fill: none; stroke: #5ee7ff; stroke-width: 1.6; filter: drop-shadow(0 0 3px #5ee7ff); }
+.cp3-glabel { fill: #ffd166; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.cp3-glabel.is-next { fill: #5ee7ff; }
+.cp3-seg { stroke: rgba(255,154,46,.25); stroke-width: 3; }
+.cp3-seg.is-on { stroke: #ff9a2e; filter: drop-shadow(0 0 3px #ff9a2e); }
+.cp3-small { fill: #ff9a2e; font-size: 10px; letter-spacing: .12em; opacity: .85; }
+.cp3-strip { fill: none; stroke: #ff9a2e; stroke-width: 1.2; opacity: .7; }
+.cp3-stript { fill: #ffbe7a; font-size: 11px; letter-spacing: .1em; }
+.cp3-cross line { stroke: #ff9a2e; stroke-width: 1.5; opacity: .6; }
+.cp3-bracket path { fill: none; stroke: #ff9a2e; stroke-width: 2; filter: drop-shadow(0 0 3px #ff9a2e); }
+.cp3-bracket text { fill: #ff9a2e; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+/* Garmin's on the glass: the compass tape, the pitch ladder, the zoom rate, the scale, the next waypoint */
+.cp3-tape line, .cp3-tape path { stroke: #ff9a2e; stroke-width: 1.2; opacity: .8; }
+.cp3-tape text { fill: #ff9a2e; font-size: 9px; opacity: .85; } .cp3-tape text.is-card { fill: #ffd166; font-size: 11px; font-weight: 700; }
+.cp3-ladder path { fill: none; stroke: #ff9a2e; stroke-width: 1.2; opacity: .55; } .cp3-ladder text { fill: #ff9a2e; font-size: 9px; opacity: .6; }
+.cp3-box { fill: rgba(10,5,0,.35); stroke: #ff9a2e; stroke-width: 1.2; }
+.cp3-boxt { fill: #ffd2a0; font-size: 11px; letter-spacing: .06em; } .cp3-boxt.big { font-size: 14px; font-weight: 700; fill: #ffd166; }
+.cp3-taskbar[data-run="start"] [data-run="start"], .cp3-taskbar[data-run="pause"] [data-run="pause"] { color: #1b0c00; background: #ffb347; }
+/* the console's two screens: lit LCDs in a bezel, not glass */
+.cp3-screen { width: 330px; padding: 10px 14px; pointer-events: auto; font: 11px/1.45 'Space Mono', Consolas, monospace; color: #ffc07a;
+  background: linear-gradient(180deg, rgba(26,12,2,.94), rgba(10,5,1,.96)); border: 3px solid #1c1e26; outline: 1px solid rgba(255,154,46,.35);
+  box-shadow: inset 0 0 30px rgba(255,120,20,.12), 0 0 18px rgba(255,140,40,.12); text-shadow: 0 0 5px rgba(255,140,40,.6); }
+.cp3-screen h3 { margin: 0 0 4px; font-size: 10px; letter-spacing: .18em; color: #ff9a2e; border-bottom: 1px solid rgba(255,154,46,.3); padding-bottom: 3px; }
+.cp3-screen .cp3-big { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #ffe0b8; }
+.cp3-screen dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 6px; }
+.cp3-screen dt { color: #ff9a2e; opacity: .85; } .cp3-screen dd { margin: 0; }
+.cp3-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0; }
+.cp3-screen button { font: 700 10px 'Space Mono', monospace; letter-spacing: .06em; color: #ffc37e; background: rgba(255,140,40,.1);
+  border: 1px solid rgba(255,154,46,.55); padding: 3px 7px; cursor: pointer; }
+.cp3-screen button:hover, .cp3-screen button.is-on { color: #1b0c00; background: #ffb347; }
+/* THE EFB: a tablet over the cockpit (MSFS's), three sizes, popped out to its own window with ⇗ */
+.cp3-efb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); z-index: 20; display: flex; flex-direction: column;
+  background: #05070c; border: 10px solid #15171d; border-radius: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 0 1px #2a2d36; overflow: hidden; }
+.cp3-efb[hidden] { display: none; }
+.cp3-efb.is-s { width: 520px; height: 360px; } .cp3-efb.is-m { width: 820px; height: 560px; } .cp3-efb.is-l { width: min(1180px, 94vw); height: min(780px, 86vh); }
+.cp3-efb header { display: flex; align-items: center; gap: 10px; padding: 5px 12px; font: 11px 'Space Mono', monospace; color: #8a93ad; background: #0b0e15; }
+.cp3-efb header b { color: #5ee7ff; letter-spacing: .14em; } .cp3-efb header span { flex: 0 1 auto; }
+.cp3-efb__sizes { margin-left: auto; display: flex; gap: 3px; }
+.cp3-efb header button { font: 700 10px 'Space Mono', monospace; color: #c9d4f2; background: #161a24; border: 1px solid #2a3040; border-radius: 4px; padding: 2px 7px; cursor: pointer; }
+.cp3-efb iframe { flex: 1; width: 100%; border: 0; background: #05070c; }
+/* the taskbar: look round, the EFB, full screen, the keys */
+.cp3-taskbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 15; display: none; align-items: center; gap: 4px;
+  padding: 4px 10px; font: 10px 'Space Mono', monospace; color: #8a93ad; background: rgba(5,7,14,.82); border: 1px solid rgba(255,154,46,.35); border-radius: 4px; }
+.cp3-on .cp3-taskbar { display: flex; }
+.cp3-taskbar i { width: 1px; height: 18px; background: rgba(255,154,46,.3); margin: 0 6px; }
+.cp3-taskbar button { min-width: 28px; font: 700 11px 'Space Mono', monospace; color: #ffc37e; background: rgba(255,140,40,.08); border: 1px solid rgba(255,154,46,.5); padding: 3px 7px; cursor: pointer; user-select: none; }
+.cp3-taskbar button:hover { color: #1b0c00; background: #ffb347; }
+.cp3-taskbar button.is-on { color: #1b0c00; background: #ffb347; }
+.cp3-hud .cp3-micro { stroke: #ff5ad1; stroke-width: 2.5; filter: drop-shadow(0 0 4px #ff5ad1); }
+.cp3-hud .cp3-microt { fill: #ff5ad1; }
+.cp3-hud .cp3-ils line { stroke: rgba(94,231,255,.45); }
+.cp3-hud .cp3-dia { fill: #ff5ad1; stroke: #ffd0f2; }
+.cp3-hud .cp3-teleb { fill: none; stroke: #5ee7ff; stroke-width: 2; filter: drop-shadow(0 0 4px #5ee7ff); }
+.cp3-on.cp3-nohud .cp3-hud, .cp3-on.cp3-stereo .cp3-hud { display: none; }
+/* in 3D the flat taskbar would be split between the eyes: hidden until the mouse comes to it (S turns 3D off) */
+.cp3-on.cp3-stereo .cp3-taskbar { opacity: 0; transition: opacity .3s; }
+.cp3-on.cp3-stereo .cp3-taskbar:hover { opacity: 1; }
+.cp3-keys { cursor: help; color: #ff9a2e; margin-left: 6px; }
+</style>
+  <script type="module" crossorigin src="./assets/ship-CxCd1muW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-tD_xGz5d.js">
+  <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-BHe3FeDF.js">
+  <link rel="modulepreload" crossorigin href="./assets/bodymap-data-BXN5zq_z.js">
+  <link rel="modulepreload" crossorigin href="./assets/vessel-forms-BgsJA9zq.js">
+  <link rel="modulepreload" crossorigin href="./assets/vessel-hull-s3SExiSc.js">
+  <link rel="modulepreload" crossorigin href="./assets/eye-C9sNKSUv.js">
+  <link rel="modulepreload" crossorigin href="./assets/home-C-uVIWhE.js">
+  <link rel="modulepreload" crossorigin href="./assets/orbits-Z06WlW87.js">
+  <link rel="modulepreload" crossorigin href="./assets/app-data-QmBe4v0L.js">
+  <link rel="modulepreload" crossorigin href="./assets/crafts-Bmnj4gR8.js">
+  <link rel="modulepreload" crossorigin href="./assets/usm-model-BuGCJ00X.js">
+  <link rel="modulepreload" crossorigin href="./assets/route-default-E7W7Ec8t.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-CHw0m63W.js">
+  <link rel="modulepreload" crossorigin href="./assets/worlds-B_NCStMY.js">
+  <link rel="modulepreload" crossorigin href="./assets/stereo-depth-De9JKcLW.js">
+  <link rel="modulepreload" crossorigin href="./assets/bio-look-CJsXLNl_.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<canvas id="sh-view"></canvas>
+<section class="sh-panel">
+  <h1>THE VESSEL</h1>
+  <p><span class="sh-label">INTERPRETIVE</span> The Soma Machine as a ship: a round sub after Fantastic Voyage's, drawn as lines. In FIELD its wires are field lines: the vessel is a field excitation holding its shape, part of the field it travels through (the programme's reading; physics' precedent, Wheeler's geons).</p>
+  <div><button type="button" data-skin="wire" title="WIRE: the ship drawn as lines">WIRE</button><button type="button" data-skin="field" title="FIELD: its wires as field lines, the vessel a field excitation holding its shape">FIELD</button><button type="button" data-skin="silver" title="SILVER: the ship polished silver">SILVER</button></div>
+  <p id="sh-skin-note"></p>
+  <label>DENSITY <output id="sh-density-out"></output><input id="sh-density" type="range" min="8" max="96" step="1" value="32" /></label>
+  <label>SKETCH (a pencil drawing's strokes) <output id="sh-sketch-out"></output><input id="sh-sketch" type="range" min="0" max="1" step="0.05" value="0" /></label>
+  <button type="button" id="sh-poke" title="POKE: the horn (space); double-click the hull to strike it there">POKE ♪ BEEP BEEP</button>
+  <button type="button" id="sh-enter" title="Go aboard: the cockpit (Enter)">ENTER ▸</button>
+  <label title="SHRINK TO: the level to shrink to; SHRINK ▸ goes">SHRINK TO <select id="sh-shrink-to"></select></label>
+  <button type="button" id="sh-shrink" title="The film's shrink: the ship grows small, the world large, and you are aboard at that level">SHRINK ▸</button>
+  <label>BECOME <select id="sh-become" title="What the vessel is at each level: that level's own body"></select></label>
+  <p id="sh-form-note"></p>
+  <label><input id="sh-client" type="checkbox" /> CLIENT: the horn softer</label>
+  <p>Drag to walk round it, wheel to come closer; ENTER to go aboard, or SHRINK to a level as in the film. Next (ISS-145): the vessel as the app's start.</p>
+  <button type="button" id="sh-back">◂ THE SOMA MACHINE</button>
+</section>
+<section id="sh-cockpit" aria-label="The cockpit">
+  <iframe id="sh-canopy" title="The canopy: the level outside"></iframe>
+  <svg id="sh-struts" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M80 700 Q80 60 500 40 Q920 60 920 700" /><path class="shock" d="M80 700 Q80 60 500 40 Q920 60 920 700" />
+    <path d="M500 40 L500 700" /><path d="M290 70 Q180 380 200 700" /><path d="M710 70 Q820 380 800 700" />
+    <path class="shock" style="animation-delay:-1.3s" d="M290 70 Q180 380 200 700" />
+    <line x1="0" y1="700" x2="1000" y2="700" /><path d="M0 1000 L80 700 M1000 1000 L920 700" />
+  </svg>
+  <div id="sh-console">
+    <div class="sh-instrument"><h2>LEVEL</h2>
+      <div class="sh-lever"><input id="sh-level" type="range" min="0" max="20" step="1" aria-label="The level lever" />
+        <div><div id="sh-level-name"></div><div id="sh-level-scale"></div><div id="sh-level-clock"></div><p>Up: larger. Down: the ship shrinks.</p></div></div></div>
+    <div class="sh-instrument"><h2>DATE</h2>
+      <div class="sh-drums"><div class="sh-drum" id="sh-drum-band"></div><div class="sh-drum" id="sh-drum-era"></div><div class="sh-drum" id="sh-drum-time"></div></div>
+      <button type="button" id="sh-date-back">◂ EARLIER</button><button type="button" id="sh-date-on">LATER ▸</button><button type="button" id="sh-date-off">NOW</button></div>
+    <div class="sh-instrument" style="text-align:center"><h2>POKE</h2><button type="button" id="sh-horn" title="The horn: a poke, to every screen (space)">♪<br />BEEP BEEP</button></div>
+    <div class="sh-instrument" id="sh-radar-box"><h2>RADAR</h2><canvas id="sh-radar" width="300" height="300" style="width:150px;height:150px;cursor:pointer" title="The body map's spots and the SOMABUOYs on station; click one, then APPROACH"></canvas>
+      <div><button type="button" id="sh-approach" disabled>APPROACH ▸</button> <small id="sh-contact">no contact</small></div></div>
+    <div class="sh-instrument"><h2>SHIP</h2><button type="button" id="sh-leave">◂ GO OUTSIDE</button><button type="button" id="sh-app">THE APP ▸</button>
+      <p id="sh-where"></p></div>
+  </div>
+</section>
+</body>
+</html>

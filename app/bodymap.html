@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The body map · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #03050b; color: #e8eefc; font: 12px/1.45 'Space Mono', monospace; overflow: hidden; }
+  #bm-view, #bm-3d { position: fixed; left: 380px; right: 0; top: 0; bottom: 0; width: calc(100% - 380px); height: 100%; cursor: crosshair; }
+  .bm-panel { position: fixed; left: 14px; top: 14px; bottom: 14px; width: 352px; box-sizing: border-box; overflow: auto; padding: 12px 14px; background: rgba(5,7,14,.86); border: 1px solid rgba(94,231,255,.4); }
+  .bm-panel h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: .08em; color: #5ee7ff; }
+  .bm-panel p { margin: 4px 0; color: rgba(232,238,252,.82); }
+  .bm-label { display: inline-block; padding: 1px 6px; margin-right: 4px; color: #070a16; background: #5ee7ff; font-weight: 700; }
+  .bm-panel select { font: 11px 'Space Mono', monospace; background: #05070e; color: #e8eefc; border: 1px solid rgba(94,231,255,.4); max-width: 100%; }
+  .bm-panel button, .bm-go { display: inline-block; margin: 6px 6px 0 0; padding: 5px 9px; font: 700 11px/1 'Space Mono', monospace; color: #e8eefc; background: transparent; border: 1px solid rgba(94,231,255,.5); cursor: pointer; text-decoration: none; }
+  .bm-panel button.is-on, .bm-go { color: #070a16; background: #5ee7ff; }
+  .bm-brain { display: inline-block; margin: 2px 6px 0 0; padding: 3px 7px; font: 700 10px/1 'Space Mono', monospace; color: #b388ff; border: 1px solid rgba(179,136,255,.6); text-decoration: none; }
+  #bm-journey { color: #070a16; background: #f6c75a; border-color: #f6c75a; }
+  #bm-spots { list-style: none; margin: 8px 0; padding: 0; }
+  #bm-spots li { padding: 6px 0; border-top: 1px solid rgba(94,231,255,.2); }
+  #bm-spots li.is-on { background: rgba(94,231,255,.08); }
+  .bm-row { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .bm-buoy { color: #f6c75a; }
+  .bm-new { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 6px; }
+</style>
+  <script type="module" crossorigin src="./assets/bodymap-BOk4KgGw.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/bodymap-data-BXN5zq_z.js">
+  <link rel="modulepreload" crossorigin href="./assets/home-C-uVIWhE.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<canvas id="bm-view"></canvas>
+<canvas id="bm-3d" style="display:none"></canvas>
+<section class="bm-panel">
+  <h1>THE BODY MAP</h1>
+  <p><span class="bm-label">PRIVATE</span><span class="bm-label">INTERPRETIVE</span> Say where and what you feel; the map shows it as heat. Kept in this browser only, never sent anywhere. A picture of what is said, not a measurement; nothing here diagnoses.</p>
+  <div><button type="button" data-look="thermal" title="THERMAL: the map as a thermal camera sees it, an ironbow scale">THERMAL</button><button type="button" data-look="night" title="NIGHT VISION: the map in green phosphor">NIGHT VISION</button><button type="button" data-look="sonar" title="SONAR: a sweep from the heart, the buoys its contacts">SONAR</button><button type="button" data-look="plain" title="PLAIN: the map with no look">PLAIN</button></div>
+  <div><button type="button" data-side="front" title="FRONT: the body seen from the front">FRONT</button><button type="button" data-side="back" title="BACK: the body seen from the back">BACK</button><button type="button" data-side="3d">3D (TURN IT)</button><button type="button" id="bm-aura" title="The map as a field of light round the body, pulsing at each feeling's rhythm; for a projector or a tablet" onclick="location.href='./aura.html'+(new URLSearchParams(location.search).get('example')==='1'?'?example=1':'')">AS A FIELD ▸</button></div>
+  <div class="bm-new"><label>A CLICK ON THE BODY ADDS: <select id="bm-word"></select></label><label title="HOW MUCH: how strong the next spot is">HOW MUCH <select id="bm-int"></select></label><label>WITH A FEELING <select id="bm-feel"></select></label></div>
+  <p id="bm-count"></p>
+  <ul id="bm-spots"></ul>
+  <button type="button" id="bm-journey" title="Go inside each spot in turn, the strongest first; launch a SOMABUOY at each">THE JOURNEY ▸</button>
+  <button type="button" id="bm-example" title="EXAMPLE: load a made-up map, to see how it works">EXAMPLE</button><button type="button" id="bm-clear" title="CLEAR: empty the map (and its buoys); kept in this browser only">CLEAR</button><button type="button" id="bm-back">◂ THE SOMA MACHINE</button>
+<a class="bm-go" href="./cymatics.html" title="Sand on a singing plate: a rhythm's standing waves made visible (Chladni's figures)">CYMATICS ▸</a>
+  <p id="bm-credit"></p>
+  <p>The words: the McGill Pain Questionnaire's classes (Melzack 1975), tingling and numbness, the gut's rumbling, and the pleasant ones. The map: after the bodily maps of emotions (Nummenmaa et al. 2014). Each spot is a source; the heat its response, the programme's kernel (interpretive).</p>
+</section>
+</body>
+</html>

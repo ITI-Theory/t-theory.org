@@ -2,14 +2,66 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+<script>
+  // START (ISS-145 phase 5; SETTINGS ▸ START, localStorage soma-start): THE MAIN MENU (the default since 7 Dec, ISS-160) sends
+  // a fresh start to menu.html, THE VESSEL to the ship, THE CHANGING ROOM to changing.html, THE COCKPIT to the 3D cockpit.
+  // An address of its own (a hash, a tile, a screen) or ?start=worlds always opens here; ?start=vessel (or changing) asks for it.
+  // The splash first (the author, 7 Dec: "splash, then HANGAR"): the first open of a session shows the splash here and
+  // its ENTER goes on to the start (main.js); later in the session the start opens at once.
+  (() => {
+    try {
+      const q = new URLSearchParams(location.search), s = q.get('start');
+      if (location.hash.replace(/^#/, '') || q.has('tile') || q.has('screen') || q.has('room') || q.has('settings') || s === 'worlds') return;
+      const pages = { menu: './menu.html', hangar: './menu.html', vessel: './ship.html', changing: './changing.html', cockpit: './ship.html?view=cockpit&rest=1' };
+      const go = pages[s] ?? (s ? null : pages[localStorage.getItem('soma-start') ?? 'menu']);
+      if (!go) return;
+      if (s || sessionStorage.getItem('zusf-abstract-acknowledged') === 'true') location.replace(go);
+      else window.somaStartAfterSplash = go;
+    } catch { /* no storage: the default start */ }
+  })();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070e" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/soma-192.png" />
     <title>Soma Machine</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%2305070e' stroke='%2314e5ff' stroke-width='6'/%3E%3Cpath d='M16 36c10-22 22 22 32 0' fill='none' stroke='%23ff3bce' stroke-width='6'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.27/dist/katex.min.css" integrity="sha384-Pu5+C18nP5dwykLJOhd2U4Xen7rjScHN/qusop27hdd2drI+lL5KvX7YntvT8yew" crossorigin="anonymous" />
-    <script type="module" crossorigin src="./assets/index-qJV7Uyky.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DdE648KM.css">
+    <script type="module" crossorigin src="./assets/main-DBotcZvn.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/katex-local-7-cpw13k.js">
+    <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+    <link rel="modulepreload" crossorigin href="./assets/app-data-QmBe4v0L.js">
+    <link rel="modulepreload" crossorigin href="./assets/stereo-depth-De9JKcLW.js">
+    <link rel="modulepreload" crossorigin href="./assets/midi-out-CS3In28K.js">
+    <link rel="modulepreload" crossorigin href="./assets/screens-DYAqXyET.js">
+    <link rel="modulepreload" crossorigin href="./assets/thought-card-D9O0YnTx.js">
+    <link rel="modulepreload" crossorigin href="./assets/library-link-D5G4XMSN.js">
+    <link rel="modulepreload" crossorigin href="./assets/look-qtjT-QXQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/flight3d-DWNA71dM.js">
+    <link rel="modulepreload" crossorigin href="./assets/tunnel3d-C24zpn49.js">
+    <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-BHe3FeDF.js">
+    <link rel="modulepreload" crossorigin href="./assets/cathedral3d-C7Vng11R.js">
+    <link rel="modulepreload" crossorigin href="./assets/atrium3d-BOeOBMDW.js">
+    <link rel="modulepreload" crossorigin href="./assets/start-BaM-Kbv9.js">
+    <link rel="modulepreload" crossorigin href="./assets/layout-tree-Q_NtgYI1.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-C9sNKSUv.js">
+    <link rel="modulepreload" crossorigin href="./assets/home-C-uVIWhE.js">
+    <link rel="stylesheet" crossorigin href="./assets/katex-local-CcXVtVH8.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-C2F60xVT.css">
   </head>
   <body>
+    <!--
+      Hello, reader of source. Welcome to the world of hacking.
+
+      You found it: there is more to this machine than its two doors. Open MOTHER (ASK MOTHER) and
+      type /presets: the show, made because it looks good. Then try /wormhole.
+
+      Nothing in there is dangerous: more effects, louder music. Some of it flashes, and asks first.
+      Enjoy it.
+                                                                              -- A.J.
+    -->
     <main>
       <canvas id="operator" aria-label="Soma Field Operator visual"></canvas>
       <div id="compare-labels" class="compare-labels" hidden aria-hidden="true"><span>4D / PHYSICS BASELINE</span><span id="compare-right">T-THEORY / 11D</span></div>
@@ -20,11 +72,25 @@
       <section id="abstract-splash" class="abstract-splash" role="dialog" aria-modal="true" aria-labelledby="abstract-splash-title">
         <div class="abstract-splash__frame">
           <p class="abstract-splash__kicker">[T]-THEORY / FIELD SCAN / ARCHIVE 01</p>
-          <h1 id="abstract-splash-title">THE ZOOMABLE UNIVERSAL SOMATIC FIELD</h1>
+          <h1 id="abstract-splash-title"></h1>
           <p class="abstract-splash__status">RESEARCH PROGRAMME / FORMAL ARCHITECTURE + SOURCED RESULTS + TESTABLE HYPOTHESES</p>
           <div id="abstract-splash-copy" class="abstract-splash__copy"></div>
           <code id="abstract-splash-source" class="abstract-splash__source"></code>
-          <button id="abstract-splash-enter" class="abstract-splash__enter" type="button">OK / ENTER FIELD ATLAS</button>
+          <button id="abstract-splash-enter" class="abstract-splash__enter" type="button">OK / ENTER</button>
+          <a class="abstract-splash__overview" href="./overview.html">FIRST TIME? SEE HOW IT FITS TOGETHER</a>
+          <a class="abstract-splash__overview" href="https://www.t-theory.org" target="_blank" rel="noopener">T-THEORY.ORG · THE PAPERS, THE BOOKS, ASK THE THEORY</a>
+          <p class="abstract-splash__credit">© Alistair Johnson · text CC BY 4.0 · code Apache-2.0 · please credit "Alistair Johnson, [T]-Theory, t-theory.org" · <a href="./credits.html">CREDITS</a></p>
+        </div>
+      </section>
+      <section id="who-choice" class="who-choice" role="dialog" aria-modal="true" aria-labelledby="who-choice-title" hidden>
+        <div class="who-choice__frame">
+          <p class="abstract-splash__kicker">[T]-THEORY / SOMA MACHINE</p>
+          <h2 id="who-choice-title">WHO IS EXPLORING?</h2>
+          <div class="who-choice__doors">
+            <button type="button" class="who-choice__door who-choice__door--u" data-who="u"><b>U</b><span>anyone · a mind and body explorer · monsters live here · with the Field Atlas</span></button>
+            <button type="button" class="who-choice__door who-choice__door--scientist" data-who="scientist"><b>THE SCIENTIST</b><span>everything, at a high level · the levels, the equations, the evidence, the Lean · with the papers</span></button>
+          </div>
+          <p class="who-choice__note">You can change this later in SETTINGS.</p>
         </div>
       </section>
       <section class="field-readout" aria-label="Field controls">
@@ -66,6 +132,23 @@
         </section>
         <div class="control select-control"><label for="implementation">USF MODEL</label><select id="implementation" aria-label="USF model"></select></div>
         <div class="control select-control"><label for="reader-register">READER</label><select id="reader-register" aria-label="Reader explanation register"></select></div>
+        <div id="eye-settings" class="eye-settings" title="The eye: HUMAN feels the zoom as a change of size (an aperture while zooming, wide on arrival); PINHOLE is a point camera. The HUD's instruments: the scale, the camera's flight, both, or none.">
+          <div class="control select-control"><label for="eye-mode">EYE</label><select id="eye-mode" aria-label="The eye"></select></div>
+          <div class="control select-control"><label for="hud-mode">HUD</label><select id="hud-mode" aria-label="The HUD's instruments"></select></div>
+          <div class="control select-control" title="The eye's aperture while it peers across scales: ROUND as before, RETICLE an instrument's ring and cross-hairs, SOFT a wider narrowest field and a faint edge."><label for="aperture-mode">APERTURE</label><select id="aperture-mode" aria-label="The eye's aperture"></select></div>
+          <div class="control select-control" title="W8, the couplings between the eight music-affect mechanisms, from the Lean model: a grid in the BRECVEMA inspector, chords between the mechanism nodes, both, or off."><label for="w8-mode">W8</label><select id="w8-mode" aria-label="W8, the mechanisms' couplings"></select></div>
+          <div class="control select-control" title="One state, two screens: the level read in physics' words (left) and the mind's (right), side by side."><label for="screens-mode">SCREENS</label><select id="screens-mode" aria-label="One or two screens"></select></div>
+          <div class="control select-control" title="The field equation's reading the gravity question draws: screened (a mass term, decaying), oscillating (a wave), each level its own, or undecided (both; the programme's choice: not to choose)."><label for="reading-mode">READING</label><select id="reading-mode" aria-label="The field equation's reading"></select></div>
+          <div class="control select-control" title="Dreams: warmer, looser, the surface porous. STATE: the whole machine dreams; DRIFT: it dreams when left alone; LENS: the level read as a dream; PLACE: the dream room."><label for="dream-mode">DREAM</label><select id="dream-mode" aria-label="Dreams"></select></div>
+          <div class="control select-control" title="The hall of philosophers: a door for each thinker on the band, lit by what the model reads in them. THE HALL in 3D, THE MAP quietly (with your own philosophies), or both."><label for="hall-mode">HALL</label><select id="hall-mode" aria-label="The hall of philosophers"></select></div>
+          <div class="control select-control" title="The book as an impulse: the philosophy volume's chapters on impulses, each paragraph a pulse into the field. SIDE: your scrolling; CINEMA: it plays itself; FOLLOW: the scene opens the paragraph naming its level."><label for="book-mode">BOOK</label><select id="book-mode" aria-label="The book as an impulse"></select></div>
+          <div class="control select-control" title="The dual clock: the level's true period beside a tempo an eye can follow (0.4 s for the foam to 4 s for the cosmos), with the level's own waveform beating at it."><label for="clock-mode">CLOCK</label><select id="clock-mode" aria-label="The dual clock"></select></div>
+          <div class="control select-control" title="The self-model that never completes: the machine inside itself, level under level; the copies stop, and the last frame says why."><label for="self-mode">SELF</label><select id="self-mode" aria-label="The self-model"></select></div>
+          <div class="control select-control" title="The form factor: AUTO from this screen, or DESKTOP, TABLET, PHONE (one thing at a time: the view full, a tab bar along the bottom)."><label for="layout-mode">LAYOUT</label><select id="layout-mode" aria-label="The form factor"></select></div>
+          <div class="control select-control" title="The dock: BOTTOM, the minimised panels along the bottom, as before; RAIL, every panel a button down the left edge, lit while open (a click opens or minimises it)."><label for="dock-mode">DOCK</label><select id="dock-mode" aria-label="The dock's place"></select></div>
+          <div class="control select-control" title="The route drawer: the path the machine steps through as a flight plan on the right edge, each level a waypoint with its length and its now; a waypoint goes there."><label for="drawer-mode">DRAWER</label><select id="drawer-mode" aria-label="The route drawer"></select></div>
+          <div class="control select-control" title="The heart: at the levels where a person is, each heartbeat pokes the field (the somatic loop's rate: the resting slider, or a chest strap)."><label for="heart-mode">HEART</label><select id="heart-mode" aria-label="The heart as a poke"></select></div>
+        </div>
         <button id="library-toggle" class="mode-button" type="button" aria-pressed="false">MORE INFORMATION</button>
         <section id="library-panel" class="library-panel" aria-label="More information" hidden>
           <p class="inspector-kicker">RESOLVED LIBRARY</p>
@@ -73,6 +156,7 @@
           <div id="library-list" class="library-list"></div>
         </section>
         <button id="t-theory-toggle" class="mode-button t-theory-toggle active" type="button" aria-pressed="true">T-THEORY: ON</button>
+        <button id="explorer-open" class="mode-button explorer-open" type="button" title="Mind-body explorer: dive into the jellyfish human and travel from the body to the landscape of states (arrow keys move, Esc closes)">MIND-BODY EXPLORER</button>
         <section class="view-mode" aria-label="Field view mode">
           <button id="view-3d" class="active" type="button" aria-pressed="true">3D</button>
           <button id="view-2d" type="button" aria-pressed="false">2D</button>
@@ -102,13 +186,26 @@
           <label><input id="lens-response" type="checkbox" checked /> RESPONSE</label>
           <label><input id="lens-mirror" type="checkbox" /> MIRROR</label>
         </fieldset>
+        <fieldset class="domain-layers" aria-label="Domains: the academic browser" title="Switch on a domain to see its book's claims on this level, beside the physics, never changing it (TTLib/Machine/Browser.lean)">
+          <legend>DOMAINS</legend>
+          <div id="domain-switches"></div>
+        </fieldset>
         <fieldset class="style-layers" aria-label="Rice: visual customisation" title="Rice: visual customisation, as in Linux ricing. All off gives a plain line drawing.">
           <legend>RICE</legend>
           <label title="Fluorescence-microscopy colours for cells and molecules; emission glow for atoms"><input id="style-fluorescence" type="checkbox" autocomplete="off" checked /> FLUORESCENCE</label>
           <label title="False-colour astronomy for nebulae, galaxies, and hot gas"><input id="style-falsecolour" type="checkbox" autocomplete="off" checked /> FALSE COLOUR</label>
           <label title="Soft glow and halos"><input id="style-glow" type="checkbox" autocomplete="off" checked /> GLOW</label>
           <label title="Idle rhythms: breathing, heartbeat, drifting, rotating"><input id="style-motion" type="checkbox" autocomplete="off" checked /> MOTION</label>
+          <label title="Visual rhymes: a level borrows another level's motion (sliding plates, a sheared ring), badged INTERPRETIVE: the motion is shared, the physics is not. With the lens on, at 11D"><input id="style-rhyme" type="checkbox" autocomplete="off" checked /> RHYMES</label>
           <label title="Draw iso-lines (level sets) of the field where the level's renderer supports them"><input id="contours" type="checkbox" autocomplete="off" /> CONTOURS</label>
+            <label title="The level's own real flow drawn over the view: the solar wind, convection, the circulation, the Hubble flow ... (a schematic; ISS-127)"><input id="currents" type="checkbox" autocomplete="off" /> CURRENTS</label>
+          <label title="THE LOOK (ISS-150): on, each page as it was drawn; off, one look everywhere, dark neon violet and polished silver"><input data-look-switch="native" type="checkbox" autocomplete="off" /> NATIVE</label>
+          <label title="Each section its own accent: BODY cyan, MIND violet, WORLDS green, MACHINE gold; off, violet everywhere"><input data-look-switch="sections" type="checkbox" autocomplete="off" checked /> ACCENT PER SECTION</label>
+          <label title="A place (HUMAN, BRAIN ...) opens over the whole screen; off, as a panel between the elevator and the readouts (⤢ MAX / ⤡ TILE on its bar switches it)"><input id="explorer-start-max" type="checkbox" autocomplete="off" /> START MAX</label>
+          <label title="The look of the generated worlds (the cell, the neurons, the bone, the nebula ...) and the cockpit's chambers: NEON, fluorescence on the dark; WARM, the film's backlit resin, an exhibition's photoreal warm">LOOK <select id="bio-look" autocomplete="off"><option value="neon">NEON</option><option value="warm">WARM</option></select></label>
+          <label title="A fresh start (no address) opens at this dimension; inside the app a place keeps the one it was reached in. 4D is plain physics, the theory lens off">START AT <select id="start-dim" autocomplete="off"><option value="4">4D</option><option value="8">8D</option><option value="11" selected>11D</option></select></label>
+          <label title="Nothing touched for this long and nothing playing (a tour, a journey, a film): the drawing stops to spare the graphics card; any key or the mouse goes on. A tour or a film is watched for its whole length, then the clock starts">IDLE PAUSE <select id="idle-minutes" autocomplete="off"><option value="5">5 MIN</option><option value="15" selected>15 MIN</option><option value="30">30 MIN</option><option value="60">1 H</option><option value="120">2 H</option><option value="0">NEVER</option></select></label>
+          <label title="A link to a paper or a book (a ?, a claim, a level) opens it in THE LIBRARY as this edition, at the place it points to: HTML, with every view of an equation; PDF, the printed page">DOCUMENTS <select id="doc-format" autocomplete="off"><option value="html" selected>HTML</option><option value="pdf">PDF</option></select></label>
         </fieldset>
         <div class="control"><label for="somatic">SOMATIC</label><input id="somatic" type="range" min="0" max="1" value="0.72" step="0.01" /></div>
         <div class="control"><label for="limbic">LIMBIC</label><input id="limbic" type="range" min="0" max="1" value="0.86" step="0.01" /></div>
@@ -140,6 +237,8 @@
             <button type="button" data-mechanism="M" title="Musical expectancy">M</button>
             <button type="button" data-mechanism="A" title="Aesthetic judgement">A</button>
           </div>
+          <p class="inspector-kicker" title="TTLib.Core.W8q, proved equal entry by entry to the programme's W8; generated, not typed">COUPLING W8 (FROM THE LEAN MODEL)</p>
+          <div id="w8-grid" class="w8-grid" aria-label="W8: the couplings between the mechanisms"></div>
           <article class="mechanism-detail" aria-live="polite">
             <h2 id="mechanism-name">Brainstem reflex</h2>
             <p id="mechanism-effect">Fast sensory salience enters the field as a transient source.</p>
@@ -162,6 +261,14 @@
           <p id="body-map-status" class="mechanism-source">DESIGN MAP / SOURCE AUDIT PENDING</p>
         </details>
         <section class="math-readout" aria-live="polite">
+          <nav class="level-tabs" role="tablist" aria-label="Level panel">
+            <button type="button" role="tab" data-level-tab="eq" aria-selected="true" title="The level's equation, from the model">EQUATION</button>
+            <button type="button" role="tab" data-level-tab="fig" aria-selected="false" title="The level's figures, from its papers">FIGURES</button>
+            <button type="button" role="tab" data-level-tab="more" aria-selected="false" title="The chapters the level comes from, and its papers">READ MORE</button>
+          </nav>
+          <div class="level-tab-panel" data-level-panel="fig" hidden><div id="level-figures"></div></div>
+          <div class="level-tab-panel" data-level-panel="more" hidden><div id="level-more"></div></div>
+          <div class="level-tab-panel" data-level-panel="eq">
           <p id="equation-title">DEPENDENT-TYPE MORPHISM</p>
           <code id="equation-primary">SomaField = SUM(sigma:Scale20) Substrate(sigma)</code>
           <code id="equation-secondary">Lambda: Substrate(sigma) -> Substrate(sigma + 1)</code>
@@ -172,6 +279,7 @@
             <div><dt>N</dt><dd id="rank-readout">10^14-10^15</dd></div>
           </dl>
           <p id="type-status" class="type-status">LEAN: SCALE-COMPATIBLE / HUMAN OPERATORS ENABLED</p>
+          </div>
         </section>
         <details class="settings-panel">
           <summary>SETTINGS</summary>
@@ -198,6 +306,7 @@
         <div class="equation-block" id="wall-state" data-tex="\Psi(t)=(X_{M_4}(t),G_{P_3}(t),\ell_{L_1}(t),M_{C_3}(t))"></div>
         <div class="equation-block" id="wall-dynamics" data-tex="(\nabla^2+k^2)G(x,x')=\delta(x-x')"></div>
         <div class="equation-block" id="wall-level-law" data-tex="[X_a,X_b]\neq0\quad\Rightarrow\quad\operatorname{Spec}(X)=\operatorname{thought}"></div>
+        <section id="wall-baseline" class="wall-baseline" aria-label="The physics baseline in Lean" hidden></section>
         <div class="equation-notes">
           <span id="wall-dimensions">D_{1-4}+D_{5-7}+D_8+D_{9-11}=11</span>
           <span id="wall-status">C_3 / BFSS matrix spectrum active</span>
@@ -205,6 +314,6 @@
       </aside>
       <p class="field-note">M4: BODY / P3: PROPAGATOR + EMF / L1: LIMBIC / C3: CORTEX + MIND</p>
     </main>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.27/dist/katex.min.js" integrity="sha384-2B8pfmZZ6JlVoScJm/5hQfNS2TI/6hPqDZInzzPc8oHpN5SgeNOf4LzREO6p5YtZ" crossorigin="anonymous"></script>
+    <aside id="domains-panel" aria-label="The domains' layers at this level" aria-live="polite" hidden></aside>
   </body>
 </html>

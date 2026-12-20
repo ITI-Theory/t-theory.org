@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The lungs, inside · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #02040a; color: #d8f2ff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #lg-view { position: fixed; inset: 0; }
+  #lg-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #6fe3ff; text-shadow: 0 0 10px rgba(111,227,255,.7); }
+  #lg-title small { display: block; letter-spacing: .04em; color: rgba(216,242,255,.65); margin-top: 3px; max-width: 560px; }
+  #lg-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff8ad8; text-shadow: 0 0 8px rgba(255,138,216,.5); white-space: pre; }
+  #lg-note { position: fixed; left: 14px; bottom: 54px; max-width: min(340px, 26vw); color: rgba(216,242,255,.8); }
+  #lg-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #lg-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #02141c; background: #6fe3ff; border: 0; padding: 7px 11px; cursor: pointer; }
+  #lg-bar button.off { background: #0b1c26; color: #6aa4bb; }
+  #lg-bar a { color: #6aa4bb; }
+</style>
+  <script type="module" crossorigin src="./assets/lungs-Cku0a3yk.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-CHw0m63W.js">
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CRiyAc61.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-tD_xGz5d.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<div id="lg-view"></div>
+<div id="lg-title">THE LUNGS, INSIDE<small>The real trachea, bronchi, five lobes and diaphragm (BodyParts3D, CC BY 4.0); below the bronchi the airways are grown inside the lobes, branch by branch, to the air sacs at their ends; breathing at the field's pace. Sci-fi, not medicine.</small></div>
+<div id="lg-hud"></div>
+<div id="lg-note"></div>
+<div id="lg-bar">
+  <button type="button" id="lg-lungs" title="THE LUNGS: the lobes and the airways, the real shapes and the grown tree, breathing">THE LUNGS</button>
+  <button type="button" id="lg-alv" class="off" title="INTO AN ALVEOLUS: an air sac close up, its capillary net, the red cells squeezing through, oxygen crossing in and carbon dioxide out">INTO AN ALVEOLUS</button>
+  <button type="button" id="lg-tour" class="off" title="TOUR ▸: down the windpipe, along one airway's branches to its air sacs, and into one">TOUR ▸</button>
+  <button type="button" id="lg-gas" title="THE GAS: oxygen down the tree as you breathe in, carbon dioxide up as you breathe out; or the airways alone">THE GAS</button>
+  <span style="flex:1"></span>
+  <a href="./heart.html" title="THE HEART, INSIDE: the lungs' blood comes and goes through it">the heart ▸</a>
+  <a href="./keys.html?deck=fx" title="THE FX DECK: the field that sets the breathing">the FX deck ▸</a>
+  <a href="./bodymap.html" title="Back to the body map">◂ the body map</a>
+</div>
+</body>
+</html>

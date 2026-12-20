@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The heart, inside · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #03020a; color: #e6d8ff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #ht-view { position: fixed; inset: 0; }
+  #ht-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #c58cff; text-shadow: 0 0 10px rgba(197,140,255,.7); }
+  #ht-title small { display: block; letter-spacing: .04em; color: rgba(230,216,255,.65); margin-top: 3px; max-width: 560px; }
+  #ht-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff6ad5; text-shadow: 0 0 8px rgba(255,106,213,.5); white-space: pre; }
+  #ht-note { position: fixed; left: 14px; bottom: 54px; max-width: min(340px, 26vw); color: rgba(230,216,255,.8); }
+  #ht-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #ht-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #12041f; background: #c58cff; border: 0; padding: 7px 11px; cursor: pointer; }
+  #ht-bar button.off { background: #1c1030; color: #9a7cc9; }
+  #ht-bar a { color: #9a7cc9; }
+  #ht-label { position: fixed; pointer-events: none; color: #fff; font-size: 11px; letter-spacing: .06em; text-shadow: 0 0 6px #000, 0 0 10px rgba(197,140,255,.8); }
+</style>
+  <script type="module" crossorigin src="./assets/heart-BV7CuWGJ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-CHw0m63W.js">
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CRiyAc61.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-tD_xGz5d.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<div id="ht-view"></div>
+<div id="ht-title">THE HEART, INSIDE<small id="ht-sub">The real heart's parts from BodyParts3D (its chambers, its four valves, their leaflets and cusps, the muscles that hold them, its own arteries), drawn as a fluorescence microscope would light them; the valves' cords drawn between muscle and leaflet. Sci-fi, not medicine.</small></div>
+<div id="ht-hud"></div>
+<div id="ht-label"></div>
+<div id="ht-fade" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle, #e8fbff 0%, #7a3cff 55%, #0a0418 100%)"></div>
+<div id="ht-note"></div>
+<div id="ht-bar">
+  <button type="button" id="ht-heart" title="THE HEART: its chambers, valves, muscles and vessels, the real shapes (BodyParts3D, CC BY 4.0)">THE HEART</button>
+  <button type="button" id="ht-blood" class="off" title="THE BLOODSTREAM: inside an artery, flown with the blood: the wall's cells, the lamina's windows, the glycocalyx's hairs, the red cells">THE BLOODSTREAM</button>
+  <button type="button" id="ht-tour" class="off" title="TOUR ▸: through the heart the way the blood goes, from the great veins through the right side, then the left, out through the aortic arch">TOUR ▸</button>
+  <button type="button" id="ht-shrink" title="SHRINK ▸: out of the stream into the wall, closing in on a cell's nucleus, until the cell is all there is: on into THE CELL">SHRINK ▸</button>
+  <button type="button" id="ht-beat" title="BEAT: the heart beating at the rate the field sets (calm slow, fear fast), or still">BEAT</button>
+  <span style="flex:1"></span>
+  <a href="./keys.html?deck=fx" title="THE FX DECK: the field that sets the heart's rate">the FX deck ▸</a>
+  <a href="./bodymap.html" title="Back to the body map">◂ the body map</a>
+  <a href="./index.html" title="Back to the Soma Machine">◂ the Soma Machine</a>
+</div>
+</body>
+</html>

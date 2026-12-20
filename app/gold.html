@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The gold river · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ffe2a8; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #gr-view { position: fixed; inset: 0; }
+  #gr-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #ffbb33; text-shadow: 0 0 10px rgba(255,170,34,.7); }
+  #gr-title small { display: block; letter-spacing: .04em; color: rgba(255,226,168,.65); margin-top: 3px; max-width: 520px; }
+  #gr-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ff4fd8; text-shadow: 0 0 8px rgba(255,79,216,.5); white-space: pre; }
+  #gr-note { position: fixed; left: 14px; bottom: 54px; max-width: min(320px, 24vw); color: rgba(255,226,168,.8); }
+  #gr-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #gr-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #1a0f00; background: #ffaa22; border: 0; padding: 7px 11px; cursor: pointer; }
+  #gr-bar button.off { background: #241a0a; color: #c9a060; }
+  #gr-bar label { color: #c9a060; display: flex; align-items: center; gap: 6px; }
+  #gr-bar input[type=range] { width: 200px; accent-color: #ffaa22; }
+  #gr-bar a { color: #c9a060; }
+</style>
+  <script type="module" crossorigin src="./assets/gold-XujCrG8j.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B3dVGVDJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-BOqBPoUZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-pnzp0nlB.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-CZ1JNc0X.js">
+</head>
+<body>
+<div id="gr-view"></div>
+<div id="gr-title">THE GOLD RIVER<small>A fun look, not a claim (the chat of 6 Dec: "everything so far is academic ... need to have a fun option too"): a river of liquid gold between black basalt cliffs with neon seams, flown through; the FX renderer's trails on its highlights.</small></div>
+<div id="gr-hud"></div>
+<div id="gr-note">The gold reflects a sky that never settles, so it is never flat; its ripples kick on THE BEAT (PAGES ▾), and the seams in the rock take their colour from the field: cyan when it runs cold, amber when it runs warm (the FX deck: keys.html?deck=fx). Under MILKDROP the river's highlights leave the trails.</div>
+<div id="gr-bar">
+  <button type="button" id="gr-fly" title="FLY: down the river, or hold still">FLY ▸</button>
+  <label title="SPEED: how fast the flight goes down the river">SPEED <input id="gr-speed" type="range" min="0" max="1" step="0.01" value="0.35" title="SPEED: how fast the flight goes down the river" /></label>
+  <button type="button" id="gr-rock" class="off" title="THE ROCK: black basalt with neon seams, or frosted quartz that glows with the gold's light">QUARTZ</button>
+  <button type="button" id="gr-low" class="off" title="LOW: the camera skimming the gold, or high above the canyon">LOW</button>
+  <span style="flex:1"></span>
+  <a href="./keys.html?deck=fx" title="THE FX DECK: the field's keys and knobs, in another window">the FX deck ▸</a>
+  <a href="./index.html" title="Back to the Soma Machine">◂ the Soma Machine</a>
+</div>
+</body>
+</html>
