@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The brain, inside · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #020309; color: #e6ecff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #bi-view { position: fixed; inset: 0; }
+  #bi-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #8ecbff; text-shadow: 0 0 10px rgba(142,203,255,.7); }
+  #bi-title small { display: block; letter-spacing: .04em; color: rgba(230,236,255,.65); margin-top: 3px; max-width: 580px; }
+  #bi-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ffd166; text-shadow: 0 0 8px rgba(255,209,102,.5); white-space: pre; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+  #bi-note { position: fixed; left: 14px; bottom: 54px; max-width: min(360px, 28vw); color: rgba(230,236,255,.8); }
+  #bi-node { position: fixed; right: 14px; bottom: 54px; width: min(380px, 34vw); max-height: 52vh; overflow: auto; background: rgba(4,6,18,.88); border: 1px solid rgba(142,203,255,.3); padding: 10px 12px; display: none; }
+  #bi-node h2 { font-size: 13px; margin: 0 0 6px; color: #ffd166; }
+  #bi-node p { margin: 4px 0; }
+  #bi-node a { color: #8ecbff; }
+  #bi-close { float: right; background: none; border: 0; color: #8ecbff; font: 700 13px 'Space Mono', monospace; cursor: pointer; }
+  #bi-tip { position: fixed; pointer-events: none; display: none; background: rgba(4,6,18,.9); border: 1px solid rgba(255,209,102,.4); padding: 3px 6px; color: #ffd166; }
+  #bi-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #bi-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #03101c; background: #8ecbff; border: 0; padding: 7px 11px; cursor: pointer; }
+  #bi-bar button.off { background: #0c1626; color: #6f8bb0; }
+  #bi-bar a { color: #6f8bb0; }
+</style>
+  <script type="module" crossorigin src="./assets/brain-McpaPMTN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-DSm7D-Xl.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-HBHqhzM2.js">
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-d3J1yFC4.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B8La5tR-.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-C9h5ZWFO.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-CcECcNi7.js">
+  <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-wFFQMldf.js">
+  <link rel="modulepreload" crossorigin href="./assets/thought-places-BOg2yBg9.js">
+  <link rel="modulepreload" crossorigin href="./assets/cytoscape.esm-BHa1VTXv.js">
+  <link rel="modulepreload" crossorigin href="./assets/thought-card-D9O0YnTx.js">
+  <link rel="modulepreload" crossorigin href="./assets/graph-network-CEtlLXyi.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-VBxM_l5M.js">
+</head>
+<body>
+<div id="bi-view"></div>
+<div id="bi-title">THE BRAIN, INSIDE<small>The real brain, its parts and the skull round it (BodyParts3D, CC BY 4.0), in glass. The lights are the threads of the author's chats, each on the part its topic belongs to, each chat a tree of branches to its threads: a memory palace, not where the thoughts happen. THE FIELD lights the parts its eight mechanisms are linked to (Juslin 2013). Interpretive.</small></div>
+<div id="bi-hud"></div>
+<div id="bi-note"></div>
+<div id="bi-node"><button type="button" id="bi-close" title="Close the card">×</button><div id="bi-card"></div></div>
+<div id="bi-tip"></div>
+<div id="bi-bar">
+  <button type="button" id="bi-skull" title="SKULL: the skull's real bones round the brain, in glass; or the brain alone">SKULL</button>
+  <button type="button" id="bi-thoughts" title="THOUGHTS: every thread of the chats, a light on its part of the brain, coloured by its topic; point at one for its name, click it for its card">THOUGHTS</button>
+  <button type="button" id="bi-branches" title="BRANCHES: each chat a tree, one branch to each of its threads; now and then a chat fires, faster as the field is roused">BRANCHES</button>
+  <button type="button" id="bi-field" title="THE FIELD: the field's eight mechanisms light their parts of the brain as they rise (the FX deck moves the field)">THE FIELD</button>
+  <button type="button" id="bi-replay" class="off" title="REPLAY ▸: the chats again, in the order they happened; each fires its branches and its threads light up, so the brain fills as the thinking grew">REPLAY ▸</button>
+  <button type="button" id="bi-tour" class="off" title="TOUR ▸: in at the forehead, through the cortex, down the brain's fluid spaces past the limbic core, and out behind">TOUR ▸</button>
+  <span style="flex:1"></span>
+  <a href="./thoughts.html" title="THE THOUGHTS AND THE THEORY: the same threads, with the theory's claims, searchable">the thoughts ▸</a>
+  <a href="./neuron.html" title="THE NEURON, FIRING: one of the cells, close up">the neuron ▸</a>
+  <a href="./keys.html?deck=fx" title="THE FX DECK: the field that lights the parts">the FX deck ▸</a>
+  <a href="./bodymap.html" title="Back to the body map">◂ the body map</a>
+</div>
+</body>
+</html>
