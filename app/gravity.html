@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gravity · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #020309; color: #e6ecff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #gv-view { position: fixed; inset: 0; }
+  #gv-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #8ecbff; text-shadow: 0 0 10px rgba(142,203,255,.7); }
+  #gv-title small { display: block; letter-spacing: .04em; color: rgba(230,236,255,.65); margin-top: 3px; max-width: 600px; }
+  #gv-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ffd166; text-shadow: 0 0 8px rgba(255,209,102,.5); white-space: pre; }
+  #gv-note { position: fixed; left: 14px; bottom: 54px; max-width: min(380px, 30vw); color: rgba(230,236,255,.82); }
+  #gv-claims { position: fixed; left: 14px; top: 92px; max-width: min(300px, 24vw); font-size: 11px; color: rgba(230,236,255,.85); }
+  #gv-claims p { margin: 0 0 6px; }
+  #gv-claims b { padding: 0 5px; color: #05060c; }
+  #gv-chart { position: fixed; right: 14px; bottom: 54px; width: 340px; height: 150px; border: 1px solid rgba(142,203,255,.25); background: rgba(4,6,16,.6); }
+  #gv-labels span { position: fixed; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 6px #000; }
+  #gv-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #gv-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #03101c; background: #8ecbff; border: 0; padding: 7px 10px; cursor: pointer; }
+  #gv-bar button.off { background: #0c1626; color: #6f8bb0; }
+  #gv-bar a { color: #6f8bb0; }
+  body.bullet #gv-chart, body.bullet .gv-wells, body:not(.bullet) .gv-bullet { display: none; }
+</style>
+  <script type="module" crossorigin src="./assets/gravity-CLmh25qn.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-UHUlt2Nc.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B9YeB2HZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-S5NpwzXJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-DSUo2LcU.js">
+  <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-CoTCmG3i.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-DIiJ6gx0.js">
+</head>
+<body>
+<div id="gv-view"></div>
+<div id="gv-title">GRAVITY<small></small></div>
+<div id="gv-hud"></div>
+<div id="gv-claims"></div>
+<div id="gv-labels"></div>
+<div id="gv-note"></div>
+<canvas id="gv-chart" width="680" height="300" title="THE CROSS-SECTION: each well's depth against the distance from the mass"></canvas>
+<div id="gv-bar">
+  <button type="button" id="gv-sun" title="THE SUN: Einstein's well, the field's (massless) and the field with the zoom as gravity's mass, side by side, the Earth in orbit in each">THE SUN</button>
+  <button type="button" id="gv-hole" class="off" title="A BLACK HOLE: Einstein's exact well beside the weak field's, together far away, apart near the horizon">A BLACK HOLE</button>
+  <button type="button" id="gv-bullet" class="off" title="THE BULLET CLUSTER: two clusters of galaxies collide, the cosmic poke; the gas is shocked and slowed, the galaxies and the dark matter pass through">THE BULLET CLUSTER</button>
+  <span class="gv-bullet"><button type="button" id="gv-poke" title="POKE ▸: the collision again, from the start">POKE ▸</button>
+  <button type="button" id="gv-lens" title="THE LENSING MAP: the mass found by gravitational lensing (blue rings), beside the hot gas (pink); or the gas alone">THE LENSING MAP</button></span>
+  <span style="flex:1"></span>
+  <a href="./library.html" title="THE LIBRARY: the Physics and the Astrophysics and Cosmology books">the books ▸</a>
+  <a href="./index.html?screen=usc&claim=Physics.g1-orbits" title="THE USC SCREEN: the refuted claim, its paper, its issues">the claim ▸</a>
+  <a href="./index.html" title="Back to the Soma Machine">◂ the Soma Machine</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The swarm · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #02060c; color: #e3f6ff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #sw-view { position: fixed; inset: 0; }
+  #sw-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #7ef0c8; text-shadow: 0 0 10px rgba(126,240,200,.6); }
+  #sw-title small { display: block; letter-spacing: .04em; color: rgba(227,246,255,.65); margin-top: 3px; max-width: 580px; }
+  #sw-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ffd166; text-shadow: 0 0 8px rgba(255,209,102,.5); white-space: pre; }
+  #sw-note { position: fixed; left: 14px; bottom: 54px; max-width: min(360px, 28vw); color: rgba(227,246,255,.8); }
+  #sw-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #sw-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #02140e; background: #7ef0c8; border: 0; padding: 7px 10px; cursor: pointer; }
+  #sw-bar button.off { background: #0c1c22; color: #6aa6a0; }
+  #sw-bar .sep { width: 1px; height: 22px; background: rgba(126,240,200,.3); }
+  #sw-bar a { color: #6aa6a0; }
+  .sw-flock, .sw-reef { display: contents; }
+  body.reef .sw-flock, body.flock .sw-reef { display: none; }
+</style>
+  <script type="module" crossorigin src="./assets/swarm-C_Igq5KW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-UHUlt2Nc.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-CAxZu4m0.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-S5NpwzXJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-DSUo2LcU.js">
+  <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-CoTCmG3i.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-DIiJ6gx0.js">
+</head>
+<body class="flock">
+<div id="sw-view"></div>
+<div id="sw-title">THE SWARM<small></small></div>
+<div id="sw-hud"></div>
+<div id="sw-note"></div>
+<div id="sw-bar">
+  <button type="button" id="sw-m-flock" title="THE FLOCK: fly as one bird of a flock of 400 and choose who steers it (the book's registered rules)">THE FLOCK</button>
+  <button type="button" id="sw-m-reef" class="off" title="THE REEF SCHOOL: swim inside a school of fish over a reef, run by the flock's rule (each aligns with its nearest)">THE REEF SCHOOL</button>
+  <span class="sep"></span>
+  <span class="sw-flock">
+    <button type="button" data-protocol="C" title="DICTATOR: everyone copies one informed bird; lose it and nobody knows the way">DICTATOR</button>
+    <button type="button" data-protocol="D" title="KERNEL: each bird follows a precomputed one-step kernel over its nearest neighbours; a hidden 5% know the way north">KERNEL</button>
+    <button type="button" data-protocol="Z" title="NO CENTRE: each bird copies its seven nearest; a hidden 5% know the way north">NO CENTRE</button>
+    <span class="sep"></span>
+    <button type="button" data-condition="intact" title="INTACT: the whole flock of 400">INTACT</button>
+    <button type="button" data-condition="lost" title="LOSE A TENTH: 40 birds gone, chosen at random (the dictator may be among them)">LOSE A TENTH</button>
+    <button type="button" data-condition="stubborn" title="HOLD A FEW: 40 birds held flying east, whatever the others do">HOLD A FEW</button>
+    <span class="sep"></span>
+    <button type="button" id="sw-eye" title="AS ONE BIRD: the camera behind one ordinary bird, in the flock; or FROM ABOVE">AS ONE BIRD</button>
+    <button type="button" id="sw-restart" title="RESTART: the same flock from the start, a new seed">RESTART</button>
+  </span>
+  <span class="sw-reef">
+    <button type="button" id="sw-poke" title="POKE ▸: a predator dashes into the school; the fish nearest turn away, and the turn runs through the school as a wave">POKE ▸</button>
+    <button type="button" id="sw-swim" title="SWIM: drift through the middle of the school (the school parts around you); off, hold still and drag to look">SWIM</button>
+  </span>
+  <span style="flex:1"></span>
+  <a href="./sim.html?recipe=coral-reef" title="THE SIMULATOR's coral reef: the reef's recipe">the reef recipe ▸</a>
+  <a href="./library.html" title="THE LIBRARY: the Complex Systems book, where the flock's rules are registered">the book ▸</a>
+  <a href="./index.html" title="Back to the Soma Machine">◂ the Soma Machine</a>
+</div>
+</body>
+</html>

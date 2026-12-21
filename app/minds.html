@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Where is a mind? · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #03030a; color: #ece8ff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #mn-view { position: fixed; inset: 0; }
+  #mn-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #ffd166; text-shadow: 0 0 10px rgba(255,209,102,.6); }
+  #mn-title small { display: block; letter-spacing: .04em; color: rgba(236,232,255,.65); margin-top: 3px; max-width: 600px; }
+  #mn-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #c9a8ff; text-shadow: 0 0 8px rgba(201,168,255,.5); white-space: pre; max-width: 44vw; }
+  #mn-note { position: fixed; left: 14px; bottom: 96px; max-width: min(360px, 28vw); color: rgba(236,232,255,.82); }
+  #mn-card { position: fixed; right: 14px; bottom: 96px; width: min(380px, 32vw); background: rgba(6,5,16,.9); border: 1px solid rgba(255,209,102,.35); padding: 10px 12px; display: none; }
+  #mn-card h2 { margin: 0 0 6px; font-size: 13px; color: #ffd166; }
+  #mn-card p { margin: 4px 0; }
+  #mn-card .chips span { display: inline-block; margin: 2px 3px 2px 0; padding: 1px 5px; color: #05040c; font-weight: 700; }
+  #mn-labels span { position: fixed; transform: translate(0, -50%); white-space: nowrap; pointer-events: none; font-size: 11px; letter-spacing: .04em; text-shadow: 0 0 5px #000; }
+  #mn-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.88) 30%); }
+  #mn-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .04em; color: #140d00; background: #ffd166; border: 0; padding: 6px 9px; cursor: pointer; }
+  #mn-bar button.off { background: #15121f; color: #9a8fb8; }
+  #mn-bar a { color: #9a8fb8; }
+</style>
+  <script type="module" crossorigin src="./assets/minds-DCPssKLn.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-UHUlt2Nc.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B9YeB2HZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-S5NpwzXJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-DSUo2LcU.js">
+  <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-CoTCmG3i.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-DIiJ6gx0.js">
+</head>
+<body>
+<div id="mn-view"></div>
+<div id="mn-title">WHERE IS A MIND?<small>The 31 levels as a tower; under the glass, each level's mind, where a philosophy's test finds one. Choose the test: the author's (a thing that talks to itself about itself) or another. The levels' profiles and the tests are TTLib's (TTLib.Chapters.Subjects); every profile is a reading, interpretive.</small></div>
+<div id="mn-hud"></div>
+<div id="mn-labels"></div>
+<div id="mn-note"></div>
+<div id="mn-card"></div>
+<div id="mn-bar"><span id="mn-plugs"></span><span style="flex:1"></span>
+  <a href="./brain.html" title="THE BRAIN, INSIDE: the one level every test agrees on, from inside">the brain ▸</a>
+  <a href="./library.html" title="THE LIBRARY: the Philosophy book, where the tests are argued">the book ▸</a>
+  <a href="./index.html" title="Back to the Soma Machine">◂ the Soma Machine</a></div>
+</body>
+</html>
