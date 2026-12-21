@@ -3219,13 +3219,16 @@ This table is written as structured source material for a future Soma Machine re
 | Ancient | 5th c. BCE | Parmenides | Being and permanence | Later metaphysics must answer change | Attractor/permanence limit | `interpretive` |
 | Ancient | 5th c. BCE | Socrates | Ethical questioning | Civic suppression and long afterlife | Sharp source term with delayed response | `interpretive` |
 | Ancient | 4th c. BCE | Plato | Forms, education, ordered city | Academy and durable metaphysical afterlife | Stable ideals as basins | `interpretive` |
+| Ancient | 4th c. BCE | Zhuangzi | The butterfly dream: no fixed point from which dreamer and dreamed are told apart | Daoist perspectivism; scepticism of the one true viewpoint | The observer as one perspective among transformations, not the field's centre | `interpretive` |
 | Ancient | 4th c. BCE | Aristotle | Form-in-matter, causes, classification | Scholastic and scientific ordering | Organisation in substrate | `interpretive` |
 | Hellenistic | 3rd c. BCE onward | Stoics | Pneuma, sympatheia, rational cosmos | Ethics of assent under empire | Ancient field-like tension | `interpretive` |
 | Hellenistic | 3rd c. BCE onward | Epicureans and sceptics | Atom, swerve, tranquillity, suspension | Fear and dogmatism are damped | Noise, boundary-setting, and label discipline | `interpretive` |
 | Late ancient | 2nd-5th c. | Church Fathers | Translate Christianity into antique conceptual forms | Doctrine attaches to liturgy and authority | High coupling between belief and institution | `interpretive` |
 | Late ancient | 4th-5th c. | Augustine | Inwardness, memory, will, grace | Christian interiority deepens | Long-memory interior field | `interpretive` |
 | Early medieval | 6th c. | Boethius | Preserve logic and consolation amid collapse | Ancient philosophy survives in compressed Latin channels | Relay node and bottleneck | `interpretive` |
+| Islamic Golden Age | c. 820 | al-Khwarizmi | Algebra: equations solved by stated, repeatable procedures | Algebra, and his name as the word algorithm, enter Latin learning | Rule as procedure: the grammar later computation runs on | `interpretive` |
 | Medieval | early-high medieval | Monastic, cathedral, and university memory | Copying, teaching, disputation | Long institutional recurrence | Social memory kernel | `interpretive` |
+| Medieval | 1202 | Fibonacci, *Liber Abaci* | Hindu-Arabic numerals and their arithmetic brought to Europe | Commerce and mathematics change their notation | Notation as a faster channel: the same quantity, cheaper to propagate | `interpretive` |
 | Medieval | 13th c. | Aquinas | Aristotle reconciled with Christian doctrine | High-cohesion scholastic integration | Stabilising integration | `interpretive` |
 | Medieval | 14th c. | Ockham | Parsimony and nominalism | Universals and authority loosen | Higher effective temperature inside scholasticism | `interpretive` |
 | Renaissance | 15th-16th c. | Humanism and print | Recovery, dissemination, philology | Authority fragments and multiplies | More propagation paths | `interpretive` |
@@ -3246,11 +3249,15 @@ This table is written as structured source material for a future Soma Machine re
 | Russell II | 1921 | *The Analysis of Mind* | Neutral-monist psychology | Mind and matter become arrangements of events | Recoupling without total system | `interpretive` |
 | Russell III | 1927 | *The Analysis of Matter* | Physics gives structure, not intrinsic nature | The intrinsic-nature question sharpens | Structure/intrinsic boundary | `interpretive` |
 | Russell IV | 1945 | *A History of Western Philosophy* | Philosophers read by social effect | Doctrine and circumstance are analysed together | History as response grammar | `interpretive` |
+| Art and revolution | 1910s-1920s | Russian avant-garde / Suprematism and Constructivism | Form and colour freed from the object (Malevich, Kandinsky, the constructivists): the field of the picture itself | Modern design inherits it; the state suppresses it | Form as a field without an object | `interpretive` |
 | Gestalt / field psychology | 1920s-1930s | Köhler and Lewin | Psychophysical isomorphism; life space | Mind and behaviour studied as organised fields | Person-in-field formalism | `interpretive` |
 | Biology of meaning | 1934 | Uexküll | The Umwelt: each organism's world cut out by what it senses and does | Ethology and biosemiotics take the organism's side | The response field seen from the organism; the horizon of a lived world | `interpretive` |
 | Postwar analytic | 1948-1951 | Quine | Ontological commitment; web of belief | Analytic/synthetic boundary weakens | Knowledge as coupled network | `interpretive` |
+| Quantum foundations | 1957 | Everett | The relative-state formulation: no collapse, every outcome a branch | Neglected, then central to the many-worlds debate | Branches without collapse: the parallel worlds the Soma Machine shows as SIDEWAYS and PARALLEL, a reading, not evidence | `interpretive` |
+| Art and mass media | 1960s | Pop Art, Warhol | The mass-produced image, repeated | Art and commerce blur; the copy becomes the work | Reproduction as propagation: the impulse is the repetition | `interpretive` |
 | Critical rationalism | 1972-1977 | Popper (with Eccles) | Three worlds: physical, mental, the products of minds | Knowledge as a criticisable artefact outside any head | World 3 as the programme's record; Worlds 1 and 2 read as one field | `interpretive` |
 | AI commonsense | 1980s-1990s | Cyc | Large commonsense ontology | Knowledge becomes explicit graph | Prose to unordered assertions | `interpretive` |
+| Philosophy of mind and computing | 2003 | Bostrom, the simulation argument | One of three propositions must hold: civilisations rarely reach simulation, rarely run them, or we are probably simulated | Widely debated; no test decides it | Universes inside universes as a probability argument, not a finding | `interpretive` |
 | Semantic web | 2000s | OWL and description logic | Open-world monotonic representation | Ontology becomes machine-readable | Assertions plus entailment | `interpretive` |
 | Type theory | late 20th-21st c. | Curry-Howard, dependent types, Lean | Proofs as programs; small kernel | Informal mathematics meets machine checking | Claim as type, proof as term | `interpretive` |
 | [T]-Theory | 2026 | SFT/USF papers and Soma Machine | Field model of affect, consciousness, and response | Unknown; programme enters social field | Impulse awaiting response | `open-hypothesis` |

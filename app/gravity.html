@@ -20,16 +20,16 @@
   #gv-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #03101c; background: #8ecbff; border: 0; padding: 7px 10px; cursor: pointer; }
   #gv-bar button.off { background: #0c1626; color: #6f8bb0; }
   #gv-bar a { color: #6f8bb0; }
-  body.bullet #gv-chart, body.bullet .gv-wells, body:not(.bullet) .gv-bullet { display: none; }
+  body.bullet #gv-chart, body.bullet .gv-wells, body:not(.bullet) .gv-bullet, body:not(.galaxy) .gv-galaxy { display: none; }
 </style>
-  <script type="module" crossorigin src="./assets/gravity-CLmh25qn.js"></script>
+  <script type="module" crossorigin src="./assets/gravity-DUC7L4N0.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-UHUlt2Nc.js">
   <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B9YeB2HZ.js">
-  <link rel="modulepreload" crossorigin href="./assets/pages-S5NpwzXJ.js">
-  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-DSUo2LcU.js">
-  <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-CoTCmG3i.js">
-  <link rel="modulepreload" crossorigin href="./assets/pagenav-DIiJ6gx0.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-CObjeB0K.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-x2rCogtN.js">
+  <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-Kn0rqEK0.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-D4sXJp1s.js">
 </head>
 <body>
 <div id="gv-view"></div>
@@ -43,6 +43,8 @@
   <button type="button" id="gv-sun" title="THE SUN: Einstein's well, the field's (massless) and the field with the zoom as gravity's mass, side by side, the Earth in orbit in each">THE SUN</button>
   <button type="button" id="gv-hole" class="off" title="A BLACK HOLE: Einstein's exact well beside the weak field's, together far away, apart near the horizon">A BLACK HOLE</button>
   <button type="button" id="gv-bullet" class="off" title="THE BULLET CLUSTER: two clusters of galaxies collide, the cosmic poke; the gas is shocked and slowed, the galaxies and the dark matter pass through">THE BULLET CLUSTER</button>
+  <button type="button" id="gv-galaxy" class="off" title="THE GALAXY'S EDGE: a spiral galaxy whose stars thin outward while the oscillating field's halo takes over; the rotation curve stays flat">THE GALAXY'S EDGE</button>
+  <span class="gv-galaxy"><button type="button" id="gv-halo" title="THE HALO: the oscillating field's halo on, or off: then the outer stars, at the speeds they are seen to move, are not held and fly off">THE HALO</button></span>
   <span class="gv-bullet"><button type="button" id="gv-poke" title="POKE ▸: the collision again, from the start">POKE ▸</button>
   <button type="button" id="gv-lens" title="THE LENSING MAP: the mass found by gravitational lensing (blue rings), beside the hot gas (pink); or the gas alone">THE LENSING MAP</button></span>
   <span style="flex:1"></span>
