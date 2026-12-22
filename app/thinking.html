@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The thinking brain · the Soma Machine</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #020309; color: #e6ecff; font: 12px/1.35 'Space Mono', Consolas, monospace; overflow: hidden; }
+  #tb-view { position: fixed; inset: 0; }
+  #tb-title { position: fixed; top: 12px; left: 14px; letter-spacing: .12em; color: #ff7ad9; text-shadow: 0 0 10px rgba(255,122,217,.6); }
+  #tb-title small { display: block; letter-spacing: .04em; color: rgba(230,236,255,.68); margin-top: 3px; max-width: 620px; }
+  #tb-hud { position: fixed; top: 48px; right: 14px; text-align: right; color: #ffd166; text-shadow: 0 0 8px rgba(255,209,102,.5); white-space: pre; }
+  #tb-note { position: fixed; left: 14px; top: 96px; max-width: min(330px, 26vw); font-size: 11px; color: rgba(230,236,255,.82); }
+  #tb-note p { margin: 0 0 7px; }
+  #tb-note b { padding: 0 5px; color: #05060c; }
+  #tb-eeg { position: fixed; right: 14px; bottom: 54px; width: 420px; height: 150px; border: 1px solid rgba(255,122,217,.3); background: rgba(4,6,16,.65); }
+  #tb-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+  #tb-bar button { font: 700 11px 'Space Mono', monospace; letter-spacing: .05em; color: #14050f; background: #ff7ad9; border: 0; padding: 7px 10px; cursor: pointer; }
+  #tb-bar button.off { background: #1a0c18; color: #b07aa2; }
+  #tb-bar a { color: #b07aa2; }
+</style>
+  <script type="module" crossorigin src="./assets/thinking-BzqX0FqR.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-UHUlt2Nc.js">
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B9YeB2HZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/cortex-modes-BV9bXhP1.js">
+  <link rel="modulepreload" crossorigin href="./assets/pages-CObjeB0K.js">
+  <link rel="modulepreload" crossorigin href="./assets/fx-overlay-x2rCogtN.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagenav-D4sXJp1s.js">
+</head>
+<body>
+<div id="tb-view"></div>
+<div id="tb-title">THE THINKING BRAIN<small>The working model, live: the corticothalamic field ringing on the folded cortex, in its 200 lowest modes (Neuroscience, "A Working Model")</small></div>
+<div id="tb-hud"></div>
+<div id="tb-note"></div>
+<canvas id="tb-eeg" width="840" height="300" title="THE EEG at the model's electrode (the occipital pole): the last four seconds, and the spectrum of the last eight with its alpha peak"></canvas>
+<div id="tb-bar">
+  <button type="button" data-beat="off" title="BEAT OFF: the field driven by noise alone, as in the registered runs: its own rhythm, the alpha">BEAT OFF</button>
+  <button type="button" data-beat="2" class="off" title="BEAT 2 HZ: an input over the whole sheet at once at a dance's tempo (120 BPM): the whole brain locked to one beat (interpretive)">2 HZ</button>
+  <button type="button" data-beat="10" class="off" title="BEAT 10 HZ: the input on the alpha itself, as a flickering light drives the visual cortex: the field resonates (interpretive)">10 HZ</button>
+  <button type="button" data-beat="live" class="off" title="BEAT LIVE: the app's beat (SETTINGS' BEAT: the clock, the microphone or MIDI) as the input: the music's kicks into the whole sheet (interpretive)">LIVE</button>
+  <span style="flex:1"></span>
+  <a href="./library.html?open=C2-book-08&read=1&anchor=a-working-model" title="THE LIBRARY: Neuroscience, the chapter A Working Model">the book ▸</a>
+  <a href="./brain.html" title="THE BRAIN, INSIDE: the brain's parts and the thoughts on them">the brain inside ▸</a>
+  <a href="./index.html" title="Back to the Soma Machine">◂ the Soma Machine</a>
+</div>
+</body>
+</html>

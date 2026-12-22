@@ -1,0 +1,999 @@
+{
+ "source": "TTLib's series (each book's levels) and its index of the documents (each citation's heading; scripts/generate.py)",
+ "levels": {
+  "animal-swarm": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-04",
+    "title": "[T]-Theory: Computer Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "atomic": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "bird": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "cellular-synaptic": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-04",
+    "title": "[T]-Theory: Computer Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-08",
+    "title": "[T]-Theory: Neuroscience",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-09",
+    "title": "[T]-Theory: Philosophy",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-11",
+    "title": "[T]-Theory: Psychiatry and Neurodevelopment",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "civilisational-solar": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-14",
+    "title": "[T]-Theory: Economics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-15",
+    "title": "[T]-Theory: Law",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-16",
+    "title": "[T]-Theory: Philosophy, Politics and Economics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "colony-roost": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "compact-object": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   }
+  ],
+  "cosmic-filaments": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "cosmic-web": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-09",
+    "title": "[T]-Theory: Philosophy",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "1. What [T]-Theory Claims",
+      "anchor": "what-t-theory-claims"
+     }
+    ]
+   }
+  ],
+  "dyad": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-10",
+    "title": "[T]-Theory: Clinical Psychology",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-11",
+    "title": "[T]-Theory: Psychiatry and Neurodevelopment",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-12",
+    "title": "[T]-Theory: Music and the Arts",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-13",
+    "title": "[T]-Theory: Social Science",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "flock": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-04",
+    "title": "[T]-Theory: Computer Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "galactic-disc": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "galactic-halo": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "galaxy-cluster": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "geological": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-06",
+    "title": "[T]-Theory: Geophysics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "human-group": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-04",
+    "title": "[T]-Theory: Computer Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-12",
+    "title": "[T]-Theory: Music and the Arts",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-13",
+    "title": "[T]-Theory: Social Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-14",
+    "title": "[T]-Theory: Economics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-16",
+    "title": "[T]-Theory: Philosophy, Politics and Economics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "human-vertebrate": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-09",
+    "title": "[T]-Theory: Philosophy",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-10",
+    "title": "[T]-Theory: Clinical Psychology",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-11",
+    "title": "[T]-Theory: Psychiatry and Neurodevelopment",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-12",
+    "title": "[T]-Theory: Music and the Arts",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-16",
+    "title": "[T]-Theory: Philosophy, Politics and Economics",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "The Green Propagator",
+      "anchor": "the-green-propagator"
+     }
+    ]
+   }
+  ],
+  "local-circuit": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-04",
+    "title": "[T]-Theory: Computer Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-08",
+    "title": "[T]-Theory: Neuroscience",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-09",
+    "title": "[T]-Theory: Philosophy",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "molecular": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-08",
+    "title": "[T]-Theory: Neuroscience",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "nuclear": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "observable-universe": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "orbital-system": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-06",
+    "title": "[T]-Theory: Geophysics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "planetary": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-06",
+    "title": "[T]-Theory: Geophysics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   }
+  ],
+  "quantum-foam": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-09",
+    "title": "[T]-Theory: Philosophy",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "1. What [T]-Theory Claims",
+      "anchor": "what-t-theory-claims"
+     }
+    ]
+   }
+  ],
+  "regional-institutional": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-13",
+    "title": "[T]-Theory: Social Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-14",
+    "title": "[T]-Theory: Economics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-15",
+    "title": "[T]-Theory: Law",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-16",
+    "title": "[T]-Theory: Philosophy, Politics and Economics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "society-city": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-05",
+    "title": "[T]-Theory: Complex Systems",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-13",
+    "title": "[T]-Theory: Social Science",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-14",
+    "title": "[T]-Theory: Economics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-15",
+    "title": "[T]-Theory: Law",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "The Green Propagator",
+      "anchor": "the-green-propagator"
+     },
+     {
+      "section": "Measurement, Failure, and the Jurisprudential Research Programme",
+      "anchor": "measurement-failure-and-the-jurisprudential-research-programme"
+     },
+     {
+      "section": "Ledger",
+      "anchor": "ledger"
+     },
+     {
+      "section": "Evidence Ledger",
+      "anchor": "evidence-ledger"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-16",
+    "title": "[T]-Theory: Philosophy, Politics and Economics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "The Green Propagator",
+      "anchor": "the-green-propagator"
+     }
+    ]
+   }
+  ],
+  "species-stellar": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "stellar": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-07",
+    "title": "[T]-Theory: Astrophysics and Cosmology",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "stellar-cluster": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "string-boundary": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": true,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   }
+  ],
+  "whole-brain-cemi": [
+   {
+    "id": "C2-book-01",
+    "title": "[T]-Theory: The Programme",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-03",
+    "title": "[T]-Theory: Mathematics",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-08",
+    "title": "[T]-Theory: Neuroscience",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-09",
+    "title": "[T]-Theory: Philosophy",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-10",
+    "title": "[T]-Theory: Clinical Psychology",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-11",
+    "title": "[T]-Theory: Psychiatry and Neurodevelopment",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-12",
+    "title": "[T]-Theory: Music and the Arts",
+    "in_scope": true,
+    "sections": []
+   },
+   {
+    "id": "C2-book-02",
+    "title": "[T]-Theory: Physics",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "What the dial says",
+      "anchor": "what-the-dial-says"
+     }
+    ]
+   },
+   {
+    "id": "C2-book-16",
+    "title": "[T]-Theory: Philosophy, Politics and Economics",
+    "in_scope": false,
+    "sections": [
+     {
+      "section": "The Green Propagator",
+      "anchor": "the-green-propagator"
+     }
+    ]
+   }
+  ]
+ }
+}
