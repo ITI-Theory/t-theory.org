@@ -1,0 +1,44 @@
+{
+ "source": "registry/first-steps.yaml (scripts/generate.py)",
+ "title": "FIRST AID · WHERE TO START",
+ "say": "The physics on the splash is the real thing; you do not need it to begin. Six first steps, each one click.",
+ "ask": "Stuck, or curious? ASK MOTHER (Alt+X) answers in words, and the theory itself answers on t-theory.org.",
+ "steps": [
+  {
+   "title": "TAKE THE TOUR",
+   "what": "A short guided tour of what the machine is and what it does. NEXT and PREV move it on; END stops it.",
+   "where": "the main menu, WELCOME",
+   "href": "./index.html#tour=welcome-u"
+  },
+  {
+   "title": "LOOK AROUND",
+   "what": "Every level of the universe the theory reads, from the quantum foam to the whole cosmos, and its worlds.",
+   "where": "the main menu, FIELD ATLAS",
+   "href": "./atlas.html"
+  },
+  {
+   "title": "START SIMPLE",
+   "what": "Plain physics first, with every show feature off; then turn them on one at a time, each saying what it adds.",
+   "where": "SETTINGS, FEATURES, START SIMPLE",
+   "href": "./index.html?settings=1"
+  },
+  {
+   "title": "SEE A BRAIN THINK",
+   "what": "The working model itself, live on a real cortex, ringing at its own rhythm; BEAT locks the whole brain to one beat.",
+   "where": "THE THINKING BRAIN",
+   "href": "./thinking.html"
+  },
+  {
+   "title": "GET HELP ON ANYTHING",
+   "what": "Hover over anything and the bar at the bottom says what it is. The ? on a panel numbers its controls and explains each.",
+   "where": "the bottom bar, and the ? in every panel's title",
+   "href": ""
+  },
+  {
+   "title": "FIND THE WAY BACK",
+   "what": "The MAIN MENU is at the top of every page; Esc closes what is open. Nothing you do here can break anything.",
+   "where": "◂ MAIN MENU, at the top",
+   "href": "./menu.html"
+  }
+ ]
+}
