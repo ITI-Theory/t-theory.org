@@ -1,7 +1,7 @@
 {
  "source": "registry/first-steps.yaml (scripts/generate.py)",
  "title": "FIRST AID · WHERE TO START",
- "say": "The physics on the splash is the real thing; you do not need it to begin. Six first steps, each one click.",
+ "say": "The physics on the splash is the real thing; you do not need it to begin. Seven first steps, each one click.",
  "ask": "Stuck, or curious? ASK MOTHER (Alt+X) answers in words, and the theory itself answers on t-theory.org.",
  "steps": [
   {
@@ -23,6 +23,12 @@
    "href": "./index.html?settings=1"
   },
   {
+   "title": "ONE PAGE AT A TIME",
+   "what": "Many windows at once can be a lot at first. ONE PAGE shows one thing at a time, the view filling the screen and tabs along the bottom; SETTINGS, LAYOUT brings the windows back.",
+   "where": "SETTINGS, LAYOUT, ONE PAGE",
+   "href": "./index.html#layout=phone"
+  },
+  {
    "title": "SEE A BRAIN THINK",
    "what": "The working model itself, live on a real cortex, ringing at its own rhythm; BEAT locks the whole brain to one beat.",
    "where": "THE THINKING BRAIN",
@@ -36,7 +42,7 @@
   },
   {
    "title": "FIND THE WAY BACK",
-   "what": "The MAIN MENU is at the top of every page; Esc closes what is open. Nothing you do here can break anything.",
+   "what": "The MAIN MENU is at the top of every page; Esc closes what is open. START AGAIN, at the foot of the main menu, shows this first screen again. Nothing you do here can break anything.",
    "where": "◂ MAIN MENU, at the top",
    "href": "./menu.html"
   }
